@@ -1,0 +1,137 @@
+'use client'
+import { Button } from "@/components/ui/button"
+import { useEffect, useState } from "react"
+
+export default function HeroEvent() {
+  const [isVisible, setIsVisible] = useState(true)
+  
+  // Control del botón sticky (aparece cuando desplazamos más allá del hero)
+  useEffect(() => {
+    const handleScroll = () => {
+      // Si hemos desplazado más allá de la altura de la pantalla
+      const heroHeight = document.getElementById('hero-section')?.offsetHeight || 0
+      setIsVisible(window.scrollY < heroHeight - 100)
+    }
+    
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+  
+  return (
+    <section id="hero-section" className="relative min-h-screen bg-gradient-to-br from-gray-50 via-slate-100 to-white dark:from-gray-950 dark:via-slate-900 dark:to-gray-900 overflow-hidden pt-24">
+      {/* Grid Pattern Background */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1f2937_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
+      
+      {/* Animated gradient orbs */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-purple-600/30 to-blue-600/30 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-cyan-500/20 to-pink-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      
+      {/* Floating particles */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(20)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute w-1 h-1 bg-black/20 dark:bg-white/20 rounded-full animate-pulse"
+            style={{
+              top: `${Math.random() * 100}%`,
+              left: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 3}s`,
+              animationDuration: `${2 + Math.random() * 3}s`
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="relative z-10 container mx-auto px-6 flex items-center justify-center min-h-[80vh]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-center w-full max-w-6xl mx-auto">
+          {/* Left Content */}
+          <div className="space-y-8 lg:col-span-5 lg:pr-6">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-slate-100/80 to-gray-100/80 dark:from-slate-800/80 dark:to-gray-800/80 backdrop-blur-sm rounded-full border border-gray-200/50 dark:border-slate-700/50 shadow-2xl">
+              <div className="relative">
+                <div className="w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-pulse"></div>
+                <div className="absolute inset-0 w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-ping"></div>
+              </div>
+              <span className="text-base font-medium text-gray-700 dark:text-gray-300">08 de octubre 2025 • Evento gratuito</span>
+            </div>
+            
+            {/* Main Heading */}
+            <div className="space-y-4">
+              <h1 className="text-5xl lg:text-6xl font-black leading-none tracking-tight">
+                <span className="block text-gray-800 dark:text-gray-100">Educación que</span>
+                <span className="block bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                  conecta con el mundo
+                </span>
+              </h1>
+              <div className="w-32 h-2 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 rounded-full"></div>
+            </div>
+            
+            {/* Subtitle */}
+            <p className="text-lg lg:text-xl text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
+              Descubre cómo la educación virtual puede abrirte puertas sin fronteras. Este es el inicio de un viaje transformador hacia tu libertad, crecimiento y conexión global.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 pt-3 mt-3">
+              <Button
+                className="group relative px-8 py-3 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 hover:from-blue-700 hover:via-purple-600 hover:to-pink-600 rounded-lg font-bold text-base transition-all duration-300 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 w-60"
+              >
+                <span className="relative z-10 text-white">VIVE LA EXPERIENCIA AQUÍ</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-lg"></div>
+              </Button>
+              <Button
+                variant="outline"
+                className="px-8 py-3 border-2 border-gray-300 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 text-gray-800 dark:text-white rounded-lg font-bold text-base w-40"
+              >
+                Ver video
+              </Button>
+            </div>
+          </div>
+
+          {/* Right Visual - Holographic 3D Image */}
+          <div className="relative flex items-center justify-center lg:col-span-7">
+            <div className="relative group transform-gpu hover:rotate-1 transition-all duration-500 cursor-pointer">
+              {/* Glow effect */}
+              <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
+              
+              {/* 3D effect wrapper */}
+              <div className="relative transform-gpu transition-transform duration-700 ease-in-out hover:scale-105">
+                {/* Main image without container constraints */}
+                <img 
+                  src="/images/img-joven-tech.webp" 
+                  alt="UC LIVE Hero" 
+                  className="relative z-10 object-cover w-full max-h-[500px] transform-gpu hover:scale-[1.02] transition-all duration-700 rounded-lg"
+                  style={{
+                    filter: "drop-shadow(0 0 15px rgba(139, 92, 246, 0.5))",
+                    transform: "perspective(1000px) rotateY(-5deg)",
+                  }}
+                />
+                
+                {/* Reflective surface */}
+                <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-purple-600/30 to-transparent rounded-b-lg"></div>
+                
+                {/* Futuristic decorative elements */}
+                <div className="absolute right-0 top-1/2 h-20 w-1 bg-gradient-to-b from-blue-500 to-purple-500 rounded-full"></div>
+                <div className="absolute left-0 top-1/3 h-12 w-1 bg-gradient-to-b from-purple-500 to-pink-500 rounded-full"></div>
+                
+                {/* Interactive glow points */}
+                <div className="absolute top-10 right-10 w-3 h-3 bg-blue-500 rounded-full animate-ping"></div>
+                <div className="absolute bottom-20 left-10 w-2 h-2 bg-pink-500 rounded-full animate-ping" style={{ animationDelay: '1s' }}></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Sticky Registration Button (appears when scrolling) */}
+      <div className={`fixed bottom-6 right-6 z-50 transition-all duration-300 ${isVisible ? 'translate-y-32 opacity-0' : 'translate-y-0 opacity-100'}`}>
+        <Button
+          className="group relative px-8 py-3 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 hover:from-blue-700 hover:via-purple-600 hover:to-pink-600 rounded-lg font-bold text-base transition-all duration-300 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 animate-pulse hover:animate-none w-60"
+        >
+          <span className="relative z-10 text-white">VIVE LA EXPERIENCIA AQUÍ</span>
+          <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-lg"></div>
+        </Button>
+      </div>
+    </section>
+  );
+}

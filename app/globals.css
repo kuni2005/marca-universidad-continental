@@ -41,6 +41,11 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  
+  /* UC LIVE Custom Colors */
+  --uc-blue: #2563eb;     /* blue-600 */
+  --uc-purple: #a855f7;   /* purple-500 */
+  --uc-pink: #ec4899;     /* pink-500 */
 }
 
 :root {
@@ -114,9 +119,49 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    border-color: var(--border);
+    outline-color: var(--ring);
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--background);
+    color: var(--foreground);
   }
+}
+
+/* Custom UC LIVE animations */
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.5), 0 0 10px rgba(168, 85, 247, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.8), 0 0 20px rgba(168, 85, 247, 0.6), 0 0 25px rgba(236, 72, 153, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.5), 0 0 10px rgba(168, 85, 247, 0.3);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) translateX(20px);
+    opacity: 0;
+  }
+}
+
+.animate-glow {
+  animation: glow 2s infinite;
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
 }
