@@ -36,7 +36,7 @@ export default function FaqSection() {
   }
 
   return (
-    <section id="faq" className="relative py-24 bg-gray-50 dark:bg-gray-900 overflow-hidden">
+    <section id="faq" className="relative py-16 bg-gray-50 dark:bg-gray-900 overflow-hidden">
       {/* Background decorations */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1f2937_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
       
@@ -52,11 +52,11 @@ export default function FaqSection() {
             </svg>
           </div>
           
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">
+          <h2 className="text-brand-display text-3xl md:text-5xl mb-6 text-gray-900 dark:text-white">
             Preguntas Frecuentes
           </h2>
           
-          <p className="text-xl text-gray-600 dark:text-gray-400">
+          <p className="md:text-xl text-md text-gray-600 dark:text-gray-400">
             Encuentra respuestas a las dudas más comunes sobre UC LIVE
           </p>
           
@@ -81,7 +81,7 @@ export default function FaqSection() {
                 aria-expanded={activeIndex === index}
                 aria-controls={`faq-answer-${index}`}
               >
-                <span className="text-lg font-semibold text-gray-900 dark:text-white">
+                <span className="text-lg font-neue-plak-semibold text-gray-900 dark:text-white">
                   {faq.question}
                 </span>
                 {activeIndex === index ? (

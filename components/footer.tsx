@@ -1,6 +1,16 @@
 'use client'
 
-import { UCLiveLogo } from '@/components/ui/uc-live-logo'
+import Image from 'next/image'
+
+// Componente TypingText simple
+const TypingText = ({ text, className }: { text: string; className?: string }) => {
+  return (
+    <span className={className}>
+      {text}
+    </span>
+  )
+}
+
 
 export default function Footer() {
   const socialLinks = [
@@ -50,22 +60,18 @@ export default function Footer() {
 
   return (
     <footer className="bg-gray-900 text-white">
-      {/* Top wave decoration */}
-      <div className="relative h-20 overflow-hidden">
-        <svg className="absolute bottom-0 w-full h-full text-gray-900" preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" fill="currentColor" opacity=".25" />
-          <path d="M0 0v15.81c13 21.11 27.64 41.05 47.69 56.24C99.41 111.27 165 111 224.58 91.58c31.15-10.15 60.09-26.07 89.67-39.8 40.92-19 84.73-46 130.83-49.67 36.26-2.85 70.9 9.42 98.6 31.56 31.77 25.39 62.32 62 103.63 73 40.44 10.79 81.35-6.69 119.13-24.28s75.16-39 116.92-43.05c59.73-5.85 113.28 22.88 168.9 38.84 30.2 8.66 59 6.17 87.09-7.5 22.43-10.89 48-26.93 60.65-49.24V0z" fill="currentColor" opacity=".5" />
-          <path d="M0 0v5.63C149.93 59 314.09 71.32 475.83 42.57c43-7.64 84.23-20.12 127.61-26.46 59-8.63 112.48 12.24 165.56 35.4C827.93 77.22 886 95.24 951.2 90c86.53-7 172.46-45.71 248.8-84.81V0z" fill="currentColor" />
-        </svg>
-      </div>
-      
       {/* Footer content */}
       <div className="container mx-auto px-4 sm:px-6 py-16">
-        <div className="grid md:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12">
           {/* Logo and description */}
-          <div className="space-y-6">
-            <UCLiveLogo />
-            <p className="text-gray-400 mt-4 max-w-xs">
+          <div className="space-y-6 sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center space-x-2 group">
+              <Image src="/images/img-logo-uclive-1.png" alt="Logo UC LIVE" width={48} height={48} className="w-10 h-10 sm:w-12 sm:h-12 object-contain drop-shadow-lg transition-transform group-hover:scale-105" />
+              <span className="text-xs sm:text-sm font-neue-plak-semibold border-l border-gray-700/50 pl-2 sm:pl-3 relative">
+                <TypingText text="Punto de Partida" className="bg-gradient-to-r from-blue-400 to-pink-500 bg-clip-text text-transparent" />
+              </span>
+            </div>
+            <p className="text-gray-400 mt-4 text-sm sm:text-base max-w-xs">
               Una experiencia virtual gratuita diseñada para estudiantes que exploran su futuro profesional.
             </p>
             <div className="flex space-x-4">
@@ -84,7 +90,7 @@ export default function Footer() {
           
           {/* Links */}
           <div className="space-y-6">
-            <h3 className="text-lg font-bold text-white">Enlaces rápidos</h3>
+            <h3 className="text-lg font-neue-plak-bold text-white">Enlaces rápidos</h3>
             <ul className="space-y-3">
               <li>
                 <a href="#evento" className="text-gray-400 hover:text-blue-400 transition-colors">
@@ -116,7 +122,7 @@ export default function Footer() {
           
           {/* Contact */}
           <div className="space-y-6">
-            <h3 className="text-lg font-bold text-white">Contáctanos</h3>
+            <h3 className="text-lg font-neue-plak-bold text-white">Contáctanos</h3>
             <ul className="space-y-3">
               <li className="flex items-start">
                 <svg className="w-5 h-5 text-gray-400 mr-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -126,37 +132,24 @@ export default function Footer() {
                   uclive@continental.edu.pe
                 </a>
               </li>
-              <li className="flex items-start">
-                <svg className="w-5 h-5 text-gray-400 mr-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                <a href="tel:+5115555555" className="text-gray-400 hover:text-blue-400 transition-colors">
-                  (51) 555-5555
-                </a>
-              </li>
-              <li className="flex items-start">
-                <svg className="w-5 h-5 text-gray-400 mr-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <address className="text-gray-400 not-italic">
-                  Universidad Continental<br />
-                  Av. San Carlos 1980, Huancayo
-                </address>
-              </li>
             </ul>
           </div>
         </div>
         
         {/* Bottom section */}
-        <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-500 text-sm mb-4 md:mb-0">
-            © UC LIVE 2025 – Todos los derechos reservados
-          </p>
+        <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div className="flex flex-col space-y-2 text-center sm:text-left">
+            <p className="text-gray-500 text-xs sm:text-sm">
+              © UC LIVE 2025 – Todos los derechos reservados
+            </p>
+            <p className="text-gray-500 text-xs sm:text-sm">
+              Realizado por <a href="https://mathiaskunimoto.com/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">Mathias Kunimoto</a>
+            </p>
+          </div>
           
-          <div className="flex flex-wrap gap-x-8 gap-y-2">
+          <div className="flex flex-wrap justify-center sm:justify-end gap-x-4 sm:gap-x-8 gap-y-2">
             {legalLinks.map((link, index) => (
-              <a key={index} href={link.url} className="text-gray-500 text-sm hover:text-gray-300 transition-colors">
+              <a key={index} href={link.url} className="text-gray-500 text-xs sm:text-sm hover:text-gray-300 transition-colors">
                 {link.name}
               </a>
             ))}

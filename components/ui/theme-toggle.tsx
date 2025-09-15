@@ -4,21 +4,31 @@ import { Moon, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 export function ThemeToggle() {
-  // Estado para el modo oscuro
-  const [darkMode, setDarkMode] = useState<boolean>(false)
+  // Estado para el modo oscuro - iniciado como true por defecto
+  const [darkMode, setDarkMode] = useState<boolean>(true)
   
   // Al cargar, intentar obtener la preferencia del usuario desde localStorage
+  // o usar modo oscuro por defecto si no hay preferencia guardada
   useEffect(() => {
     // Verifica si estamos en el navegador antes de acceder a localStorage
     if (typeof window !== 'undefined') {
-      const isDarkMode = localStorage.getItem('darkMode') === 'true'
+      // Si no existe valor en localStorage, usar dark mode por defecto
+      const isDarkMode = localStorage.getItem('darkMode') === null 
+        ? true 
+        : localStorage.getItem('darkMode') === 'true'
+      
       setDarkMode(isDarkMode)
       
-      // Aplicar clase al elemento html basado en la preferencia guardada
+      // Aplicar clase al elemento html basado en la preferencia
       if (isDarkMode) {
         document.documentElement.classList.add('dark')
       } else {
         document.documentElement.classList.remove('dark')
+      }
+      
+      // Guardar preferencia por defecto si no existe
+      if (localStorage.getItem('darkMode') === null) {
+        localStorage.setItem('darkMode', 'true')
       }
     }
   }, [])

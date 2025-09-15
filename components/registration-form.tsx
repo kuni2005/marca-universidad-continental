@@ -2,14 +2,17 @@
 
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Calendar, Clock, User, Mail, School, BookOpen, ArrowRight } from 'lucide-react'
+import { Calendar, Clock, User, Mail, School, BookOpen, ArrowRight, Phone, MapPin } from 'lucide-react'
 
 export default function RegistrationForm() {
   const [formData, setFormData] = useState({
-    name: '',
+    nombre: '',
+    apellido_paterno: '',
+    apellido_materno: '',
     email: '',
-    institution: '',
-    career: ''
+    celular: '',
+    carrera: '',
+    ciudad: ''
   })
   
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -20,48 +23,133 @@ export default function RegistrationForm() {
     setFormData(prev => ({ ...prev, [name]: value }))
   }
   
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
     
-    // Simular envío de formulario
-    setTimeout(() => {
-      console.log('Form submitted:', formData)
-      setIsSubmitting(false)
-      setSubmitted(true)
-      
-      // Reset después de mostrar mensaje de éxito
-      setTimeout(() => {
-        setFormData({
-          name: '',
-          email: '',
-          institution: '',
-          career: ''
+    try {
+      // Preparar los datos para la API
+      const apiData = {
+        nombre: formData.nombre,
+        apellido_paterno: formData.apellido_paterno,
+        apellido_materno: formData.apellido_materno,
+        email: formData.email,
+        celular: formData.celular,
+        fecha: "2000-01-01",
+        modalidad: "DIS",
+        sede: "501",
+        carrera: formData.carrera,
+        ciudad: formData.ciudad,
+        campaign: "17545702",
+        origen: "TPPLP",
+        externo: "true"
+      }
+
+      // 🔍 LOG 1: Mostrar datos que se van a enviar
+      console.log('📤 DATOS A ENVIAR A LA API:', apiData)
+      console.log('🔗 USANDO PROXY INTERNO:', '/api/send-lead')
+
+      const response = await fetch('/api/send-lead', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(apiData)
+      })
+
+      // 🔍 LOG 2: Mostrar respuesta del proxy
+      console.log('📥 RESPUESTA DEL PROXY:', {
+        status: response.status,
+        statusText: response.statusText,
+        ok: response.ok
+      })
+
+      // 🔍 LOG 3: Mostrar contenido de la respuesta
+      const responseData = await response.json()
+      console.log('📄 CONTENIDO DE LA RESPUESTA:', responseData)
+
+      if (response.ok && responseData.success) {
+        console.log('✅ ÉXITO: Lead enviado correctamente al CRM')
+        setSubmitted(true)
+        // Reset después de mostrar mensaje de éxito
+        setTimeout(() => {
+          setFormData({
+            nombre: '',
+            apellido_paterno: '',
+            apellido_materno: '',
+            email: '',
+            celular: '',
+            carrera: '',
+            ciudad: ''
+          })
+          setSubmitted(false)
+        }, 5000)
+      } else {
+        console.error('❌ ERROR EN LA API:', {
+          status: response.status,
+          statusText: response.statusText,
+          responseContent: responseData
         })
-        setSubmitted(false)
-      }, 5000)
-    }, 1500)
+        alert(`Error ${response.status}: ${responseData.error || response.statusText}\nVerifica la consola para más detalles.`)
+      }
+    } catch (error) {
+      console.error('🚨 ERROR DE CONEXIÓN:', error)
+      alert('Error de conexión. Verifica tu internet y la consola para más detalles.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
   
-  // Lista de carreras disponibles
-  const careers = [
-    "Selecciona una carrera de interés",
-    "Administración",
-    "Arquitectura",
-    "Ciencias de la Computación",
-    "Comunicación",
-    "Contabilidad",
-    "Derecho",
-    "Diseño Gráfico",
-    "Economía",
-    "Enfermería",
-    "Ingeniería Civil",
-    "Ingeniería de Sistemas",
-    "Ingeniería Industrial",
-    "Marketing",
-    "Medicina",
-    "Psicología",
-    "Otra"
+  // Lista de carreras disponibles con sus códigos
+  const carreras = [
+    { codigo: "", nombre: "Selecciona una carrera de interés" },
+    { codigo: "118", nombre: "Administración" },
+    { codigo: "115", nombre: "Administración y Finanzas" },
+    { codigo: "2403", nombre: "Administración y Gestión del Talento Humano" },
+    { codigo: "104", nombre: "Administración y Gestión Pública" },
+    { codigo: "117", nombre: "Administración y Marketing" },
+    { codigo: "320", nombre: "Administración y Negocios Digitales" },
+    { codigo: "114", nombre: "Administración y Negocios Internacionales" },
+    { codigo: "2404", nombre: "Ciencia de la Computación" },
+    { codigo: "2407", nombre: "Contabilidad y Finanzas" },
+    { codigo: "106", nombre: "Derecho" },
+    { codigo: "321", nombre: "Educación con especialidad en innovación y aprendizaje digital" },
+    { codigo: "130", nombre: "Ingeniería Ambiental" },
+    { codigo: "129", nombre: "Ingeniería de Sistemas e Informática" },
+    { codigo: "109", nombre: "Ingeniería Empresarial" },
+    { codigo: "126", nombre: "Ingeniería Industrial" },
+    { codigo: "125", nombre: "Psicología" }
+  ]
+
+  // Lista de ciudades disponibles con sus códigos
+  const ciudades = [
+    { codigo: "", nombre: "Selecciona tu ciudad" },
+    { codigo: "1", nombre: "AMAZONAS" },
+    { codigo: "2", nombre: "ANCASH" },
+    { codigo: "3", nombre: "APURIMAC" },
+    { codigo: "4", nombre: "AREQUIPA" },
+    { codigo: "5", nombre: "AYACUCHO" },
+    { codigo: "6", nombre: "CAJAMARCA" },
+    { codigo: "7", nombre: "PROV. CONST. DEL CALLAO" },
+    { codigo: "8", nombre: "CUSCO" },
+    { codigo: "9", nombre: "HUANCAVELICA" },
+    { codigo: "10", nombre: "HUANUCO" },
+    { codigo: "11", nombre: "ICA" },
+    { codigo: "12", nombre: "JUNIN" },
+    { codigo: "13", nombre: "LA LIBERTAD" },
+    { codigo: "14", nombre: "LAMBAYEQUE" },
+    { codigo: "15", nombre: "LIMA" },
+    { codigo: "16", nombre: "LORETO" },
+    { codigo: "17", nombre: "MADRE DE DIOS" },
+    { codigo: "18", nombre: "MOQUEGUA" },
+    { codigo: "0", nombre: "No Asignó" },
+    { codigo: "19", nombre: "PASCO" },
+    { codigo: "20", nombre: "PIURA" },
+    { codigo: "21", nombre: "PUNO" },
+    { codigo: "22", nombre: "SAN MARTIN" },
+    { codigo: "23", nombre: "TACNA" },
+    { codigo: "24", nombre: "TUMBES" },
+    { codigo: "25", nombre: "UCAYALI" }
   ]
 
   return (
@@ -78,43 +166,31 @@ export default function RegistrationForm() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Left content - Text */}
           <div className="text-white">
-            <h2 className="text-5xl md:text-6xl font-black mb-6 leading-tight">
+            <h2 className="text-brand-display text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight">
               Tu futuro{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-purple-200 to-pink-200">
                 comienza con un clic
               </span>
             </h2>
             
-            <p className="text-xl text-blue-100/90 mb-8">
+            <p className="md:text-lg text-md text-blue-100/90 mb-8">
               Regístrate ahora y asegura tu lugar en este evento único que te ayudará a encontrar tu camino profesional.
             </p>
             
             {/* Event details */}
-            <div className="space-y-4 mb-8">
+            <div className="space-y-4">
               <div className="flex items-center">
                 <div className="bg-white/10 p-2 rounded-lg mr-4">
                   <Calendar className="w-6 h-6 text-blue-300" />
                 </div>
-                <span>Sábado 21 de septiembre de 2025</span>
+                <span>Jueves 08 de octubre de 2025</span>
               </div>
               <div className="flex items-center">
                 <div className="bg-white/10 p-2 rounded-lg mr-4">
                   <Clock className="w-6 h-6 text-purple-300" />
                 </div>
-                <span>10:00 a.m. – 5:00 p.m.</span>
+                <span>7:00 p.m.</span>
               </div>
-            </div>
-            
-            {/* Urgency message */}
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 flex items-center">
-              <div className="mr-4 p-2 bg-white/10 rounded-full">
-                <svg className="w-6 h-6 text-pink-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <p className="font-medium">
-                ¡Cupos limitados! Inscríbete antes del 15 de septiembre
-              </p>
             </div>
           </div>
           
@@ -127,7 +203,7 @@ export default function RegistrationForm() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-4">¡Registro exitoso!</h3>
+                <h3 className="text-brand-heading text-2xl text-white mb-4">¡Registro exitoso!</h3>
                 <p className="text-blue-100 mb-6">
                   Te hemos enviado un correo de confirmación con todos los detalles. ¡Te esperamos en UC LIVE!
                 </p>
@@ -139,81 +215,144 @@ export default function RegistrationForm() {
                 </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <h3 className="text-2xl font-bold text-white mb-6">Inscríbete ahora</h3>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <h3 className="text-brand-heading text-2xl text-white mb-6">Inscríbete ahora</h3>
                 
-                {/* Name field */}
-                <div>
-                  <label className="flex items-center text-blue-100 mb-2 text-sm">
-                    <User className="w-4 h-4 mr-2" />
-                    Nombre completo
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="Ingresa tu nombre y apellido"
-                  />
+                {/* Primera fila: Nombres y Apellido Paterno */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="flex items-center text-blue-100 mb-2 text-sm">
+                      <User className="w-4 h-4 mr-2" />
+                      Nombres
+                    </label>
+                    <input
+                      type="text"
+                      name="nombre"
+                      value={formData.nombre}
+                      onChange={handleChange}
+                      required
+                      className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      placeholder="Ingresa tus nombres"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="flex items-center text-blue-100 mb-2 text-sm">
+                      <User className="w-4 h-4 mr-2" />
+                      Apellido Paterno
+                    </label>
+                    <input
+                      type="text"
+                      name="apellido_paterno"
+                      value={formData.apellido_paterno}
+                      onChange={handleChange}
+                      required
+                      className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      placeholder="Apellido paterno"
+                    />
+                  </div>
+                </div>
+
+                {/* Segunda fila: Apellido Materno y Email */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="flex items-center text-blue-100 mb-2 text-sm">
+                      <User className="w-4 h-4 mr-2" />
+                      Apellido Materno
+                    </label>
+                    <input
+                      type="text"
+                      name="apellido_materno"
+                      value={formData.apellido_materno}
+                      onChange={handleChange}
+                      required
+                      className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      placeholder="Apellido materno"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="flex items-center text-blue-100 mb-2 text-sm">
+                      <Mail className="w-4 h-4 mr-2" />
+                      Correo electrónico
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      placeholder="nombre@ejemplo.com"
+                    />
+                  </div>
                 </div>
                 
-                {/* Email field */}
-                <div>
-                  <label className="flex items-center text-blue-100 mb-2 text-sm">
-                    <Mail className="w-4 h-4 mr-2" />
-                    Correo electrónico
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="nombre@ejemplo.com"
-                  />
+                {/* Tercera fila: Celular y Ciudad */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="flex items-center text-blue-100 mb-2 text-sm">
+                      <Phone className="w-4 h-4 mr-2" />
+                      Número de celular
+                    </label>
+                    <input
+                      type="tel"
+                      name="celular"
+                      value={formData.celular}
+                      onChange={handleChange}
+                      required
+                      className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      placeholder="987654321"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="flex items-center text-blue-100 mb-2 text-sm">
+                      <MapPin className="w-4 h-4 mr-2" />
+                      Ciudad
+                    </label>
+                    <select
+                      name="ciudad"
+                      value={formData.ciudad}
+                      onChange={handleChange}
+                      required
+                      className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    >
+                      {ciudades.map((ciudad, index) => (
+                        <option 
+                          key={index} 
+                          value={ciudad.codigo}
+                          disabled={index === 0}
+                          className="bg-gray-800 text-white"
+                        >
+                          {ciudad.nombre}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
                 
-                {/* Institution field */}
-                <div>
-                  <label className="flex items-center text-blue-100 mb-2 text-sm">
-                    <School className="w-4 h-4 mr-2" />
-                    Colegio / Universidad
-                  </label>
-                  <input
-                    type="text"
-                    name="institution"
-                    value={formData.institution}
-                    onChange={handleChange}
-                    required
-                    className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="Nombre de tu institución"
-                  />
-                </div>
-                
-                {/* Career field */}
+                {/* Carrera - Fila completa */}
                 <div>
                   <label className="flex items-center text-blue-100 mb-2 text-sm">
                     <BookOpen className="w-4 h-4 mr-2" />
                     Carrera de interés
                   </label>
                   <select
-                    name="career"
-                    value={formData.career}
+                    name="carrera"
+                    value={formData.carrera}
                     onChange={handleChange}
                     required
                     className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                   >
-                    {careers.map((career, index) => (
+                    {carreras.map((carrera, index) => (
                       <option 
                         key={index} 
-                        value={career === "Selecciona una carrera de interés" ? "" : career}
+                        value={carrera.codigo}
                         disabled={index === 0}
                         className="bg-gray-800 text-white"
                       >
-                        {career}
+                        {carrera.nombre}
                       </option>
                     ))}
                   </select>
@@ -223,7 +362,7 @@ export default function RegistrationForm() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-6 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 hover:from-blue-700 hover:via-purple-600 hover:to-pink-600 text-white text-lg font-bold rounded-xl shadow-lg shadow-blue-900/30 relative overflow-hidden group animate-glow"
+                  className="w-full py-6 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 hover:from-blue-700 hover:via-purple-600 hover:to-pink-600 text-white text-lg font-neue-plak-semibold rounded-xl shadow-lg shadow-blue-900/30 relative overflow-hidden group animate-glow"
                 >
                   {isSubmitting ? (
                     <div className="flex items-center justify-center">

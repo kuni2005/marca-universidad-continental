@@ -22,7 +22,7 @@ import { ThemeToggle } from '@/components/ui/theme-toggle'
 import React from 'react'
 
 const menuItems = [
-    { name: 'Programa', href: '#programa' },
+    { name: 'Programa', href: '#hero-section' },
     { name: 'Ponentes', href: '#ponentes' },
     { name: 'Premios', href: '#premios' },
     { name: 'FAQ', href: '#faq' },
@@ -31,6 +31,19 @@ const menuItems = [
 
 export const EventHeader = () => {
     const [menuState, setMenuState] = React.useState(false)
+    
+    const handleNavClick = (href: string) => {
+        setMenuState(false); // Cerrar menú mobile
+        
+        // Smooth scroll a la sección
+        const element = document.querySelector(href);
+        if (element) {
+            element.scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        }
+    };
     
     return (
         <header>
@@ -44,8 +57,8 @@ export const EventHeader = () => {
                                 href="/"
                                 aria-label="Ir al inicio"
                                 className="flex items-center space-x-2 group">
-                                <Image src="/images/img-logo-uclive-1.png" alt="Logo UC LIVE" width={48} height={48} className="w-12 h-12 object-contain drop-shadow-lg transition-transform group-hover:scale-105" />
-                                <span className="hidden sm:block text-sm font-bold border-l border-gray-700/50 pl-3 relative">
+                                <Image src="/images/img-logo-uclive-1.png" alt="Logo UC LIVE" width={48} height={48} className="w-10 h-10 sm:w-12 sm:h-12 object-contain drop-shadow-lg transition-transform group-hover:scale-105" />
+                                <span className="text-xs sm:text-sm font-neue-plak-semibold border-l border-gray-700/50 pl-2 sm:pl-3 relative">
                                     <TypingText text="Punto de Partida" className="bg-gradient-to-r from-blue-400 to-pink-500 bg-clip-text text-transparent" />
                                 </span>
                             </Link>
@@ -66,12 +79,13 @@ export const EventHeader = () => {
                                 {/* Menú de navegación */}
                                 <div className="flex flex-col items-center gap-4 lg:flex-row">
                                     {menuItems.map((item, index) => (
-                                        <Link
+                                        <button
                                             key={index}
-                                            href={item.href}
-                                            className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 px-4 py-2 text-base font-semibold transition-colors">
+                                            onClick={() => handleNavClick(item.href)}
+                                            className="text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 px-4 py-2 text-base font-neue-plak-semibold transition-colors cursor-pointer"
+                                        >
                                             {item.name}
-                                        </Link>
+                                        </button>
                                     ))}
                                 </div>
 

@@ -52,12 +52,12 @@ export default function HeroEvent() {
                 <div className="w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-pulse"></div>
                 <div className="absolute inset-0 w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-ping"></div>
               </div>
-              <span className="text-base font-medium text-gray-700 dark:text-gray-300">08 de octubre 2025 • Evento gratuito</span>
+              <span className="text-base font-neue-plak-semibold text-gray-700 dark:text-gray-300">08 de octubre 2025 • Evento gratuito</span>
             </div>
             
             {/* Main Heading */}
             <div className="space-y-4">
-              <h1 className="text-5xl lg:text-6xl font-black leading-none tracking-tight">
+              <h1 className="text-brand-display text-5xl lg:text-6xl leading-none tracking-tight">
                 <span className="block text-gray-800 dark:text-gray-100">Educación que</span>
                 <span className="block bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 bg-clip-text text-transparent">
                   conecta con el mundo
@@ -72,35 +72,32 @@ export default function HeroEvent() {
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-3 mt-3">
-              <Button
-                className="group relative px-8 py-3 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 hover:from-blue-700 hover:via-purple-600 hover:to-pink-600 rounded-lg font-bold text-base transition-all duration-300 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 w-60"
+            <div className="flex flex-col sm:flex-row gap-4 pt-3 mt-3 mb-10">
+              <a
+                href="#registro"
+                className="group inline-flex items-center px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-neue-plak-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 justify-center text-sm sm:text-base"
               >
                 <span className="relative z-10 text-white">VIVE LA EXPERIENCIA AQUÍ</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-lg"></div>
-              </Button>
-              <Button
-                variant="outline"
-                className="px-8 py-3 border-2 border-gray-300 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 text-gray-800 dark:text-white rounded-lg font-bold text-base w-40"
-              >
-                Ver video
-              </Button>
+                <svg className="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
             </div>
           </div>
 
           {/* Right Visual - Holographic 3D Image */}
           <div className="relative flex items-center justify-center lg:col-span-7">
-            <div className="relative group transform-gpu hover:rotate-1 transition-all duration-500 cursor-pointer">
+            <div className="relative group transform-gpu hover:rotate-1 transition-all duration-500 cursor-pointer w-full max-w-md mx-auto">
               {/* Glow effect */}
               <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
               
               {/* 3D effect wrapper */}
               <div className="relative transform-gpu transition-transform duration-700 ease-in-out hover:scale-105">
-                {/* Main image without container constraints */}
+                {/* Main image with proper constraints */}
                 <img 
-                  src="/images/img-joven-tech.webp" 
+                  src="/images/img-logo-uclive-1.png" 
                   alt="UC LIVE Hero" 
-                  className="relative z-10 object-cover w-full max-h-[500px] transform-gpu hover:scale-[1.02] transition-all duration-700 rounded-lg"
+                  className="relative z-10 object-contain w-full h-auto max-h-[300px] sm:max-h-[400px] lg:max-h-[500px] transform-gpu hover:scale-[1.02] transition-all duration-700 rounded-lg mx-auto"
                   style={{
                     filter: "drop-shadow(0 0 15px rgba(139, 92, 246, 0.5))",
                     transform: "perspective(1000px) rotateY(-5deg)",
@@ -125,12 +122,15 @@ export default function HeroEvent() {
 
       {/* Sticky Registration Button (appears when scrolling) */}
       <div className={`fixed bottom-6 right-6 z-50 transition-all duration-300 ${isVisible ? 'translate-y-32 opacity-0' : 'translate-y-0 opacity-100'}`}>
-        <Button
-          className="group relative px-8 py-3 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 hover:from-blue-700 hover:via-purple-600 hover:to-pink-600 rounded-lg font-bold text-base transition-all duration-300 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 animate-pulse hover:animate-none w-60"
+        <a
+          href="#registro"
+          className="group inline-flex items-center px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-neue-plak-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 justify-center text-sm sm:text-base"
         >
           <span className="relative z-10 text-white">VIVE LA EXPERIENCIA AQUÍ</span>
-          <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-lg"></div>
-        </Button>
+          <svg className="w-3 h-3 sm:w-4 sm:h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
       </div>
     </section>
   );

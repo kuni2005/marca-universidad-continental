@@ -1,113 +1,127 @@
 'use client'
 
-import { Gift, Award, Ticket, Zap } from 'lucide-react'
+import { Gift, Trophy, Star, Sparkles } from 'lucide-react'
+import Image from 'next/image'
 
 export default function PrizesSection() {
-  const prizes = [
-    {
-      icon: <Gift className="w-8 h-8" />,
-      title: "Gift Cards",
-      description: "Tarjetas de regalo para tus tiendas favoritas"
-    },
-    {
-      icon: <Zap className="w-8 h-8" />,
-      title: "Accesorios Tecnológicos",
-      description: "Auriculares, smartwatches y más"
-    },
-    {
-      icon: <Award className="w-8 h-8" />,
-      title: "Kits Universitarios",
-      description: "Todo lo necesario para tu inicio académico"
-    },
-    {
-      icon: <Ticket className="w-8 h-8" />,
-      title: "Entradas Exclusivas",
-      description: "Acceso a eventos especiales y workshops"
-    }
-  ]
-
   return (
-    <section id="sorteos" className="relative py-24 overflow-hidden">
-      {/* Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900">
-        {/* Animated grid lines */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
+    <section id="premios" className="py-20 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
+      <div className="container mx-auto px-4 max-w-6xl">
         
-        {/* Light beams */}
-        <div className="absolute top-0 -left-40 w-80 h-80 bg-blue-500 rounded-full opacity-30 blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 -right-40 w-80 h-80 bg-pink-500 rounded-full opacity-30 blur-3xl animate-pulse delay-700"></div>
-        
-        {/* Particles */}
-        <div className="absolute inset-0 overflow-hidden">
-          {[...Array(15)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-2 h-2 bg-white/30 rounded-full animate-float"
-              style={{
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 5}s`,
-                animationDuration: `${5 + Math.random() * 10}s`
-              }}
-            />
-          ))}
-        </div>
-      </div>
-      
-      {/* Content */}
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 text-white">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/10 backdrop-blur-sm mb-6">
-            <Gift className="w-8 h-8 text-pink-300" />
-          </div>
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
           
-          <h2 className="text-5xl md:text-6xl font-black mb-8 text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-pink-200 to-purple-200">
-            ¡Participa y gana!
-          </h2>
-          
-          <p className="text-xl text-blue-100/90 mb-8">
-            Solo por registrarte ya estás participando. Quédate conectado y prepárate para ganar increíbles premios.
-          </p>
-          
-          {/* Glowing line */}
-          <div className="w-32 h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 rounded-full mx-auto animate-pulse"></div>
-        </div>
-        
-        {/* Prizes Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
-          {prizes.map((prize, index) => (
-            <div 
-              key={index} 
-              className="relative group bg-white/10 backdrop-blur-md rounded-xl p-8 border border-white/20 overflow-hidden hover:bg-white/20 transition-colors duration-300"
-            >
-              {/* Background glow */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-0 group-hover:opacity-40 blur-xl transition-opacity duration-500 rounded-xl"></div>
-              
-              {/* Content */}
-              <div className="relative z-10 flex flex-col items-center text-center">
-                <div className="bg-white/10 rounded-full p-4 mb-4">
-                  {prize.icon}
-                </div>
-                <h3 className="text-xl font-bold mb-2 text-white">
-                  {prize.title}
-                </h3>
-                <p className="text-blue-100/70">
-                  {prize.description}
-                </p>
+          {/* Left side - Content */}
+          <div className="space-y-8">
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-full text-sm font-neue-plak-semibold mb-6">
+                <Trophy className="w-4 h-4" />
+                Premio Especial
               </div>
               
-              {/* Corner sparkle */}
-              <div className="absolute top-3 right-3 w-1 h-1 bg-white rounded-full group-hover:animate-ping"></div>
+              <h2 className="text-brand-display text-4xl md:text-5xl text-gray-900 dark:text-white mb-6">
+                ¡Gana una{' '}
+                <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  Laptop + Tablet + Cuaderno!
+                </span>
+              </h2>
+              
+              <p className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
+                Kit completo con los dispositivos esenciales para tu éxito académico. Solo registrándote ya estás participando por estos increíbles premios.
+              </p>
             </div>
-          ))}
-        </div>
-        
-        {/* CTA Button */}
-        <div className="mt-16 text-center">
-          <button className="group relative px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-xl border border-white/20 font-bold text-lg transition-all duration-300 transform hover:scale-105 overflow-hidden">
-            <span className="relative z-10">Regístrate para participar</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-0 group-hover:opacity-50 transition-opacity"></div>
-          </button>
+
+            {/* Features */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                  <Star className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                </div>
+                <span className="text-gray-700 dark:text-gray-300 font-neue-plak-semibold">
+                  <strong className="text-blue-600 dark:text-blue-400">Laptop</strong> - Para todas tus clases y proyectos
+                </span>
+              </div>
+              
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
+                  <Sparkles className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                </div>
+                <span className="text-gray-700 dark:text-gray-300 font-neue-plak-semibold">
+                  <strong className="text-purple-600 dark:text-purple-400">Tablet</strong> - Perfecta para notas digitales y lectura
+                </span>
+              </div>
+              
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
+                  <Gift className="w-4 h-4 text-green-600 dark:text-green-400" />
+                </div>
+                <span className="text-gray-700 dark:text-gray-300 font-neue-plak-semibold">
+                  <strong className="text-green-600 dark:text-green-400">Cuaderno UC</strong> - Diseño exclusivo Universidad Continental
+                </span>
+              </div>
+            </div>
+
+            {/* CTA */}
+            <div className="pt-4">
+              <a 
+                href="#registro" 
+                className="group inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-neue-plak-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+              >
+                <Trophy className="w-5 h-5 mr-2" />
+                Participar Ahora
+                <svg className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+              
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-3">
+                * Solo registrándote ya estás participando
+              </p>
+            </div>
+          </div>
+
+          {/* Right side - Image */}
+          <div className="relative">
+            {/* Decorative elements */}
+            <div className="absolute -top-6 -right-6 w-12 h-12 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full opacity-20 animate-pulse"></div>
+            <div className="absolute -bottom-4 -left-4 w-8 h-8 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full opacity-30 animate-bounce"></div>
+            
+            {/* Main image container */}
+            <div className="relative bg-white dark:bg-gray-800 rounded-3xl p-6 shadow-2xl border-2 border-gray-100 dark:border-gray-700 hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-2 hover:border-blue-200 dark:hover:border-blue-500/30">
+              
+              {/* Glow effect */}
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-3xl blur-xl -z-10"></div>
+              
+              {/* Prize badge */}
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 px-6 py-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-full text-sm font-neue-plak-bold shadow-lg z-10">
+                <div className="flex items-center gap-2">
+                  <Star className="w-4 h-4" />
+                  Premio Especial
+                </div>
+              </div>
+              
+              {/* Image */}
+              <div className="relative bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 dark:from-gray-700 dark:via-gray-800 dark:to-gray-900 rounded-2xl p-8 overflow-hidden min-h-[300px] flex items-center justify-center">
+                <Image
+                  src="/images/img-kit-premio.png"
+                  alt="Kit Premio Universidad Continental"
+                  width={500}
+                  height={400}
+                  className="w-full h-auto max-w-[350px] object-contain hover:scale-105 transition-transform duration-500 drop-shadow-2xl"
+                  priority
+                />
+              </div>
+              
+              {/* Bottom text */}
+              <div className="text-center mt-6">
+                <h3 className="text-xl font-neue-plak-bold text-gray-900 dark:text-white mb-2">
+                  Kit Tecnológico UC
+                </h3>
+                <p className="text-gray-600 dark:text-gray-400 text-sm">
+                  Laptop + Tablet + Cuaderno exclusivo
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
