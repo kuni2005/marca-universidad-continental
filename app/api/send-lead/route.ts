@@ -2,10 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(request: NextRequest) {
   try {
-    // Obtener los datos del formulario
     const formData = await request.json()
     
-    // Preparar los datos para la API externa
     const apiData = {
       nombre: formData.nombre,
       apellido_paterno: formData.apellido_paterno,
@@ -22,15 +20,7 @@ export async function POST(request: NextRequest) {
       externo: "true"
     }
 
-    console.log('📤 PROXY: Enviando datos a la API externa:', apiData)
-
-    // Probar diferentes formatos de autorización
-    console.log('🔑 PROXY: Usando API Key:', 'SRjqF0378zxayzAT1ioU53w8svHy5WEz')
-    
     const bodyData = new URLSearchParams(apiData).toString()
-    console.log('📦 PROXY: Body enviado:', bodyData)
-
-    // Intentar múltiples formatos de autorización
     const authFormats = [
       'SRjqF0378zxayzAT1ioU53w8svHy5WEz',
       'Bearer SRjqF0378zxayzAT1ioU53w8svHy5WEz',
@@ -42,8 +32,6 @@ export async function POST(request: NextRequest) {
 
     for (let i = 0; i < authFormats.length; i++) {
       const authHeader = authFormats[i]
-      console.log(`🔄 PROXY: Intentando formato ${i + 1}: ${authHeader}`)
-
       try {
         response = await fetch('https://tc.continental.education/put_lead', {
           method: 'POST',
@@ -55,24 +43,12 @@ export async function POST(request: NextRequest) {
           },
           body: bodyData
         })
-
-        console.log(`📥 PROXY: Respuesta formato ${i + 1}:`, {
-          status: response.status,
-          statusText: response.statusText,
-          ok: response.ok
-        })
-
-        // Si la respuesta es exitosa, salir del loop
-        if (response.ok) {
-          console.log(`✅ PROXY: Formato exitoso: ${authHeader}`)
-          break
-        } else if (response.status !== 401) {
-          // Si no es error de autorización, también salir del loop
+        
+        if (response.status === 200 || response.status === 201) {
           break
         }
-
+        
       } catch (error) {
-        console.error(`❌ PROXY: Error con formato ${i + 1}:`, error)
         lastError = error instanceof Error ? error.message : 'Error desconocido'
       }
     }
@@ -83,12 +59,6 @@ export async function POST(request: NextRequest) {
 
     const responseText = await response.text()
     
-    console.log('📥 PROXY: Respuesta de la API externa:', {
-      status: response.status,
-      statusText: response.statusText,
-      body: responseText
-    })
-
     if (response.ok) {
       return NextResponse.json({ 
         success: true, 
@@ -104,7 +74,6 @@ export async function POST(request: NextRequest) {
     }
 
   } catch (error) {
-    console.error('🚨 PROXY: Error al procesar la petición:', error)
     return NextResponse.json({ 
       success: false, 
       error: 'Error interno del servidor',

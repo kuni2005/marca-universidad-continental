@@ -21,7 +21,7 @@ export default function PrizesSection() {
               <h2 className="text-brand-display text-4xl md:text-5xl text-gray-900 dark:text-white mb-6">
                 ¡Gana una{' '}
                 <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                  Laptop + Tablet + Cuaderno!
+                  Laptop + Tablet + Kit!
                 </span>
               </h2>
               
@@ -55,7 +55,7 @@ export default function PrizesSection() {
                   <Gift className="w-4 h-4 text-green-600 dark:text-green-400" />
                 </div>
                 <span className="text-gray-700 dark:text-gray-300 font-neue-plak-semibold">
-                  <strong className="text-green-600 dark:text-green-400">Cuaderno UC</strong> - Diseño exclusivo Universidad Continental
+                  <strong className="text-green-600 dark:text-green-400">Kit UC</strong> - Diseño exclusivo Universidad Continental
                 </span>
               </div>
             </div>
@@ -85,7 +85,6 @@ export default function PrizesSection() {
             <div className="absolute -top-6 -right-6 w-12 h-12 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full opacity-20 animate-pulse"></div>
             <div className="absolute -bottom-4 -left-4 w-8 h-8 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full opacity-30 animate-bounce"></div>
             
-            {/* Main image container */}
             <div className="relative bg-white dark:bg-gray-800 rounded-3xl p-6 shadow-2xl border-2 border-gray-100 dark:border-gray-700 hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-2 hover:border-blue-200 dark:hover:border-blue-500/30">
               
               {/* Glow effect */}
@@ -109,16 +108,6 @@ export default function PrizesSection() {
                   className="w-full h-auto max-w-[350px] object-contain hover:scale-105 transition-transform duration-500 drop-shadow-2xl"
                   priority
                 />
-              </div>
-              
-              {/* Bottom text */}
-              <div className="text-center mt-6">
-                <h3 className="text-xl font-neue-plak-bold text-gray-900 dark:text-white mb-2">
-                  Kit Tecnológico UC
-                </h3>
-                <p className="text-gray-600 dark:text-gray-400 text-sm">
-                  Laptop + Tablet + Cuaderno exclusivo
-                </p>
               </div>
             </div>
           </div>

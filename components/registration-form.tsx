@@ -169,7 +169,7 @@ export default function RegistrationForm() {
             <h2 className="text-brand-display text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight">
               Tu futuro{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-purple-200 to-pink-200">
-                comienza con un clic
+                comienza con un click
               </span>
             </h2>
             
@@ -177,13 +177,12 @@ export default function RegistrationForm() {
               Regístrate ahora y asegura tu lugar en este evento único que te ayudará a encontrar tu camino profesional.
             </p>
             
-            {/* Event details */}
             <div className="space-y-4">
               <div className="flex items-center">
                 <div className="bg-white/10 p-2 rounded-lg mr-4">
                   <Calendar className="w-6 h-6 text-blue-300" />
                 </div>
-                <span>Jueves 08 de octubre de 2025</span>
+                <span>Jueves 09 de octubre de 2025</span>
               </div>
               <div className="flex items-center">
                 <div className="bg-white/10 p-2 rounded-lg mr-4">
@@ -253,7 +252,6 @@ export default function RegistrationForm() {
                   </div>
                 </div>
 
-                {/* Segunda fila: Apellido Materno y Email */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="flex items-center text-blue-100 mb-2 text-sm">

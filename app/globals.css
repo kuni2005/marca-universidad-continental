@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Custom Fonts */
 @font-face {
   font-family: 'Neue Plak';
   src: url('/fonts/NeuePlak-Semibold.woff2') format('woff2'),
@@ -20,9 +19,7 @@
   font-display: swap;
 }
 
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
+:root {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);

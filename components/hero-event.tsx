@@ -5,10 +5,8 @@ import { useEffect, useState } from "react"
 export default function HeroEvent() {
   const [isVisible, setIsVisible] = useState(true)
   
-  // Control del botón sticky (aparece cuando desplazamos más allá del hero)
   useEffect(() => {
     const handleScroll = () => {
-      // Si hemos desplazado más allá de la altura de la pantalla
       const heroHeight = document.getElementById('hero-section')?.offsetHeight || 0
       setIsVisible(window.scrollY < heroHeight - 100)
     }
@@ -52,10 +50,9 @@ export default function HeroEvent() {
                 <div className="w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-pulse"></div>
                 <div className="absolute inset-0 w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-ping"></div>
               </div>
-              <span className="text-base font-neue-plak-semibold text-gray-700 dark:text-gray-300">08 de octubre 2025 • Evento gratuito</span>
+              <span className="text-base font-neue-plak-semibold text-gray-700 dark:text-gray-300">09 de octubre 2025 • Evento gratuito</span>
             </div>
             
-            {/* Main Heading */}
             <div className="space-y-4">
               <h1 className="text-brand-display text-5xl lg:text-6xl leading-none tracking-tight">
                 <span className="block text-gray-800 dark:text-gray-100">Educación que</span>
@@ -93,7 +90,6 @@ export default function HeroEvent() {
               
               {/* 3D effect wrapper */}
               <div className="relative transform-gpu transition-transform duration-700 ease-in-out hover:scale-105">
-                {/* Main image with proper constraints */}
                 <img 
                   src="/images/img-logo-uclive-1.png" 
                   alt="UC LIVE Hero" 

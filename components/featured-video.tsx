@@ -6,7 +6,6 @@ import { useState } from 'react'
 export default function FeaturedVideo() {
   const [isPlaying, setIsPlaying] = useState(false)
   
-  // Esta función manejaría la reproducción del video
   const handlePlayVideo = () => {
     setIsPlaying(true)
   }
@@ -31,12 +30,9 @@ export default function FeaturedVideo() {
         {/* Video Player */}
         <div className="max-w-4xl mx-auto">
           <div className="relative aspect-video rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/20 dark:shadow-blue-500/10 group">
-            {/* Video thumbnail with overlay */}
             <div className="absolute inset-0 bg-gradient-to-br from-gray-900/70 to-black/80 group-hover:opacity-75 transition-opacity duration-300"></div>
             
-            {/* Placeholder image - replace with actual thumbnail */}
             <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 via-purple-500/20 to-pink-500/20">
-              {/* Grid pattern overlay */}
               <div className="absolute inset-0 bg-[radial-gradient(#ffffff33_1px,transparent_1px)] [background-size:20px_20px]"></div>
             </div>
             
