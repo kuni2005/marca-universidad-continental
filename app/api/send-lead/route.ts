@@ -12,19 +12,19 @@ export async function POST(request: NextRequest) {
       celular: formData.celular,
       fecha: "2000-01-01",
       modalidad: "DIS",
-      sede: "501",
+      sede: "S01",
       carrera: formData.carrera,
       ciudad: formData.ciudad,
-      campaign: "17545702",
-      origen: "TPPLP",
+      campaign: "1757545702",
+      origen: "IPPLP",
       externo: "true"
     }
 
     const bodyData = new URLSearchParams(apiData).toString()
     const authFormats = [
-      'SRjqF0378zxayzAT1ioU53w8svHy5WEz',
-      'Bearer SRjqF0378zxayzAT1ioU53w8svHy5WEz',
-      'Token SRjqF0378zxayzAT1ioU53w8svHy5WEz'
+      'SRjqF0378zxayzAT1IoUS3w8syHy5WEz',
+      'Bearer SRjqF0378zxayzAT1IoUS3w8syHy5WEz',
+      'Token SRjqF0378zxayzAT1IoUS3w8syHy5WEz'
     ]
 
     let response: Response | null = null
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
           method: 'POST',
           headers: {
             'Authorization': authHeader,
-            'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+            'Content-Type': 'application/x-www-form-urlencoded; charset=utf-8',
             'Accept': 'application/json',
             'User-Agent': 'UC-LIVE-Registration/1.0'
           },

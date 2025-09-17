@@ -129,5 +129,6 @@ export default function HeroEvent() {
         </a>
       </div>
     </section>
+    
   );
 }

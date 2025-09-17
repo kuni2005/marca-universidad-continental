@@ -53,9 +53,9 @@ export default function Footer() {
   ]
   
   const legalLinks = [
-    { name: "Términos y Condiciones", url: "#" },
-    { name: "Política de Privacidad", url: "#" },
-    { name: "Soporte", url: "#" }
+    { name: "Términos y Condiciones", url: "#", action: null },
+    { name: "Política de Privacidad", url: "#", action: () => document.dispatchEvent(new Event('open-privacy-policy')) },
+    { name: "Soporte", url: "#", action: null }
   ]
 
   return (
@@ -93,28 +93,28 @@ export default function Footer() {
             <h3 className="text-lg font-neue-plak-bold text-white">Enlaces rápidos</h3>
             <ul className="space-y-3">
               <li>
-                <a href="#evento" className="text-gray-400 hover:text-blue-400 transition-colors">
-                  Sobre el evento
+                <a href="#hero-section" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  Programa
                 </a>
               </li>
               <li>
-                <a href="#caracteristicas" className="text-gray-400 hover:text-blue-400 transition-colors">
-                  Características
+                <a href="#ponentes" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  Ponentes
                 </a>
               </li>
               <li>
-                <a href="#actividades" className="text-gray-400 hover:text-blue-400 transition-colors">
-                  Actividades
-                </a>
-              </li>
-              <li>
-                <a href="#sorteos" className="text-gray-400 hover:text-blue-400 transition-colors">
-                  Sorteos y premios
+                <a href="#premios" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  Premios
                 </a>
               </li>
               <li>
                 <a href="#faq" className="text-gray-400 hover:text-blue-400 transition-colors">
-                  Preguntas frecuentes
+                  FAQ
+                </a>
+              </li>
+              <li>
+                <a href="#registro" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  Registro
                 </a>
               </li>
             </ul>
@@ -128,8 +128,8 @@ export default function Footer() {
                 <svg className="w-5 h-5 text-gray-400 mr-3 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <a href="mailto:uclive@continental.edu.pe" className="text-gray-400 hover:text-blue-400 transition-colors">
-                  uclive@continental.edu.pe
+                <a href="mailto:marcadistancia@continental.edu.pe" className="text-gray-400 hover:text-blue-400 transition-colors">
+                  marcadistancia@continental.edu.pe
                 </a>
               </li>
             </ul>
@@ -143,16 +143,30 @@ export default function Footer() {
               © UC LIVE 2025 – Todos los derechos reservados
             </p>
             <p className="text-gray-500 text-xs sm:text-sm">
-              Realizado por <a href="https://mathiaskunimoto.com/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">Mathias Kunimoto</a>
+              Realizado por <a href="https://mathiaskunimoto.com/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">Mathias Kunimoto</a> y <a href="https://janielescalante.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">Janiel Escalante</a>
             </p>
           </div>
           
           <div className="flex flex-wrap justify-center sm:justify-end gap-x-4 sm:gap-x-8 gap-y-2">
-            {legalLinks.map((link, index) => (
-              <a key={index} href={link.url} className="text-gray-500 text-xs sm:text-sm hover:text-gray-300 transition-colors">
-                {link.name}
-              </a>
-            ))}
+            {legalLinks.map((link, index) => 
+              link.action ? (
+                <button 
+                  key={index} 
+                  onClick={link.action} 
+                  className="text-gray-500 text-xs sm:text-sm hover:text-gray-300 transition-colors cursor-pointer"
+                >
+                  {link.name}
+                </button>
+              ) : (
+                <a 
+                  key={index} 
+                  href={link.url} 
+                  className="text-gray-500 text-xs sm:text-sm hover:text-gray-300 transition-colors"
+                >
+                  {link.name}
+                </a>
+              )
+            )}
           </div>
         </div>
       </div>

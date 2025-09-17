@@ -1,10 +1,14 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
-import { Calendar, Clock, User, Mail, School, BookOpen, ArrowRight, Phone, MapPin } from 'lucide-react'
+import { Calendar, Clock, User, Mail, School, BookOpen, ArrowRight, Phone, MapPin, CheckSquare } from 'lucide-react'
+import PrivacyPolicyModal from './privacy-policy-modal'
 
 export default function RegistrationForm() {
+  const router = useRouter()
+  
   const [formData, setFormData] = useState({
     nombre: '',
     apellido_paterno: '',
@@ -17,6 +21,8 @@ export default function RegistrationForm() {
   
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [privacyPolicyAccepted, setPrivacyPolicyAccepted] = useState(false)
+  const [isPrivacyPolicyModalOpen, setIsPrivacyPolicyModalOpen] = useState(false)
   
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target
@@ -70,20 +76,15 @@ export default function RegistrationForm() {
 
       if (response.ok && responseData.success) {
         console.log('✅ ÉXITO: Lead enviado correctamente al CRM')
-        setSubmitted(true)
-        // Reset después de mostrar mensaje de éxito
-        setTimeout(() => {
-          setFormData({
-            nombre: '',
-            apellido_paterno: '',
-            apellido_materno: '',
-            email: '',
-            celular: '',
-            carrera: '',
-            ciudad: ''
-          })
-          setSubmitted(false)
-        }, 5000)
+        
+        // Guardar datos en localStorage para la página de confirmación
+        localStorage.setItem('registrationData', JSON.stringify({
+          ...formData,
+          timestamp: new Date().toISOString()
+        }))
+        
+        // Redireccionar a la página de confirmación
+        router.push('/registro-exitoso')
       } else {
         console.error('❌ ERROR EN LA API:', {
           status: response.status,
@@ -359,7 +360,7 @@ export default function RegistrationForm() {
                 {/* Submit button */}
                 <Button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !privacyPolicyAccepted}
                   className="w-full py-6 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 hover:from-blue-700 hover:via-purple-600 hover:to-pink-600 text-white text-lg font-neue-plak-semibold rounded-xl shadow-lg shadow-blue-900/30 relative overflow-hidden group animate-glow"
                 >
                   {isSubmitting ? (
@@ -381,18 +382,49 @@ export default function RegistrationForm() {
                   <span className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"></span>
                 </Button>
                 
-                {/* Privacy notice */}
-                <p className="text-sm text-blue-200/70 text-center">
-                  Al inscribirte aceptas nuestra{' '}
-                  <a href="#" className="text-blue-300 hover:text-blue-100 underline">
-                    política de privacidad
-                  </a>
-                </p>
+                {/* Privacy policy acceptance */}
+                <div className="mt-6">
+                  <div className="flex items-start space-x-3 bg-gradient-to-r from-blue-900/30 via-purple-900/30 to-blue-900/30 p-4 rounded-lg border border-blue-500/30 backdrop-blur-sm transform hover:shadow-md hover:border-blue-400/40 transition-all duration-300">
+                    <div className="flex items-center h-5 mt-1">
+                      <input
+                        id="privacy-policy"
+                        name="privacy-policy"
+                        type="checkbox"
+                        checked={privacyPolicyAccepted}
+                        onChange={(e) => setPrivacyPolicyAccepted(e.target.checked)}
+                        required
+                        className="w-5 h-5 bg-white/10 border-white/30 rounded text-blue-500 focus:ring-offset-0 focus:ring-blue-400 focus:ring-2"
+                      />
+                    </div>
+                    <div className="text-sm flex-1">
+                      <label htmlFor="privacy-policy" className="text-blue-100 leading-relaxed inline">
+                        He leído y acepto la{' '}
+                        <button
+                          type="button"
+                          onClick={() => setIsPrivacyPolicyModalOpen(true)}
+                          className="text-blue-400 hover:text-blue-300 underline focus:outline-none font-semibold transition-colors inline"
+                        >
+                          política de privacidad
+                        </button>
+                        {' '}de la{' '}
+                        <span className="bg-gradient-to-r from-blue-300 to-purple-300 bg-clip-text text-transparent font-semibold inline whitespace-nowrap">
+                          Universidad Continental
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
               </form>
             )}
           </div>
         </div>
       </div>
+      
+      {/* Modal de política de privacidad */}
+      <PrivacyPolicyModal 
+        isOpen={isPrivacyPolicyModalOpen} 
+        onClose={() => setIsPrivacyPolicyModalOpen(false)} 
+      />
     </section>
   )
 }

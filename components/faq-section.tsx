@@ -7,23 +7,23 @@ export default function FaqSection() {
   const faqs = [
     {
       question: "¿Qué necesito para participar?",
-      answer: "Solo necesitas un dispositivo con conexión a internet (computadora, tablet o smartphone) y registrarte gratuitamente en el formulario. Te enviaremos un enlace de acceso a tu correo electrónico el día del evento."
+      answer: "Solo necesitas registrarte en el formulario de inscripción. UC LIVE: Punto de partida es el inicio de un viaje transformador, abierto para todos los jóvenes que buscan descubrir cómo la educación virtual puede ser un camino de libertad, crecimiento y conexión global."
     },
     {
       question: "¿Tiene costo?",
-      answer: "¡No! UC LIVE: Punto de Partida es un evento completamente gratuito para todos los participantes. Nuestro objetivo es ayudarte a explorar tus opciones de carrera sin barreras de acceso."
+      answer: "¡No! El evento es completamente gratuito. Queremos que vivas esta experiencia sin barreras, porque creemos que la educación que conecta con el mundo debe estar al alcance de todos."
     },
     {
       question: "¿Puedo asistir sin saber mi carrera?",
-      answer: "¡Absolutamente! De hecho, UC LIVE está especialmente diseñado para estudiantes que aún están explorando sus opciones. Nuestros talleres y asesores te ayudarán a descubrir qué camino profesional podría adaptarse mejor a tus intereses y habilidades."
+      answer: "Claro que sí. Este evento está diseñado justamente para inspirarte, orientarte y mostrarte que aún sin tener definida tu carrera, puedes empezar a construir tu historia y encontrar un propósito que te conecte con el mundo."
     },
     {
       question: "¿Cómo accedo el día del evento?",
-      answer: "Una vez registrado, recibirás un correo electrónico con un enlace único de acceso 24 horas antes del evento. Solo necesitas hacer clic en ese enlace el día del evento para unirte. También enviaremos recordatorios y materiales previos para que puedas prepararte."
+      answer: "El jueves 9 de octubre a las 7:00 p.m. podrás conectarte fácilmente a través de nuestro YouTube y Facebook Live. Una vez te registres, recibirás un recordatorio con el acceso para que no te pierdas este inicio de tu viaje académico."
     },
     {
       question: "¿Recibiré certificado?",
-      answer: "Sí, todos los participantes que asistan al menos al 70% de las actividades recibirán un certificado digital de participación. Este certificado será enviado a tu correo electrónico en los 5 días hábiles posteriores al evento."
+      answer: "Sí. Al participar y registrarte en UC LIVE recibirás una constancia digital de participación, como respaldo de tu asistencia a un evento que suma beneficios a tu crecimiento académico y personal."
     }
   ]
   

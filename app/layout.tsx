@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Poppins } from 'next/font/google';
+import { PrivacyPolicyProvider } from '@/components/privacy-policy-provider';
 import './globals.css';
 
 const inter = Inter({ 
@@ -77,7 +78,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
       <body className={`min-h-screen bg-gray-950 text-gray-100 font-neue-plak ${inter.variable} ${poppins.variable}`}>
-        {children}
+        <PrivacyPolicyProvider>
+          {children}
+        </PrivacyPolicyProvider>
       </body>
     </html>
   );

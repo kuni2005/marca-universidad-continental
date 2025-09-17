@@ -7,6 +7,7 @@ import FeaturedVideo from "@/components/featured-video";
 import FaqSection from "@/components/faq-section";
 import RegistrationForm from "@/components/registration-form";
 import Footer from "@/components/footer";
+import CountdownTimer from "@/components/countdown-timer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -16,10 +17,16 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  // Target date: October 9, 2025
+  const targetDate = new Date('2025-10-09T00:00:00')
+  
   return (
     <>
       <EventHeader />
       <HeroEvent />
+      <div className="container mx-auto px-4 my-16">
+        <CountdownTimer targetDate={targetDate} />
+      </div>
       <EventInfo />
       <EventServices />
       <PrizesSection />
