@@ -86,7 +86,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyMod
               En la Universidad Continental nos preocupamos por la confidencialidad y protección de tus datos personales. 
               Por ello, y para garantizarte su absoluta privacidad, empleamos altos estándares de seguridad, 
               conforme a lo establecido en la Ley de Protección de Datos Personales – Ley N° 29733 y su reglamento 
-              aprobado por el Decreto Supremo N° 003-2013-JUS ("Las normas de protección de datos personales").
+              aprobado por el Decreto Supremo N° 003-2013-JUS (&quot;Las normas de protección de datos personales&quot;).
             </p>
           </div>
           
