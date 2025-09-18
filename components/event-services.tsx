@@ -37,7 +37,7 @@ export default function EventServices() {
   ]
 
   return (
-    <section className="relative py-16 bg-[#2a1553] overflow-hidden">
+    <section className="relative pt-24 pb-16 bg-[#1e1333] overflow-hidden">
       {/* Gradient background */}
       <div className="absolute top-0 -left-80 w-[50rem] h-[50rem] bg-gradient-to-r from-[#8846ff]/20 to-[#3b82f6]/20 rounded-full blur-3xl"></div>
       <div className="absolute bottom-0 -right-80 w-[50rem] h-[50rem] bg-gradient-to-r from-[#ec4899]/20 to-[#8846ff]/20 rounded-full blur-3xl"></div>
@@ -45,10 +45,10 @@ export default function EventServices() {
       {/* Content */}
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <h2 className="text-brand-display text-4xl md:text-5xl mb-6 text-[#8846ff]">
+          <h2 className="text-brand-display text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#7a29ff] to-[#ff32e6] inline-block text-transparent bg-clip-text">
              Lo que vivirás en UC LIVE 
           </h2>
-          <div className="w-24 h-1 bg-[#8846ff] rounded-full mx-auto mt-4"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-[#7a29ff] to-[#ff32e6] rounded-full mx-auto mt-4"></div>
         </div>
 
         {/* Services grid - New balanced design */}
