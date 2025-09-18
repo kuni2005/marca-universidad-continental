@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Poppins } from 'next/font/google';
 import { PrivacyPolicyProvider } from '@/components/privacy-policy-provider';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
 import './globals.css';
-import './dark-force.css';
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -85,9 +83,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/images/img-logo-uclive-1.png" type="image/png" sizes="32x32" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
-      <body className={`min-h-screen dark bg-gray-950 text-gray-100 font-neue-plak ${inter.variable} ${poppins.variable}`}>
+      <body className={`min-h-screen bg-gray-950 text-gray-100 font-neue-plak ${inter.variable} ${poppins.variable}`}>
         <PrivacyPolicyProvider>
-          <ThemeToggle />
           {children}
         </PrivacyPolicyProvider>
       </body>
