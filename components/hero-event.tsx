@@ -16,9 +16,9 @@ export default function HeroEvent() {
   }, [])
   
   return (
-    <section id="hero-section" className="relative min-h-screen bg-gradient-to-br from-gray-50 via-slate-100 to-white dark:from-gray-950 dark:via-slate-900 dark:to-gray-900 overflow-hidden pt-24">
+    <section id="hero-section" className="relative min-h-screen bg-gradient-to-br from-gray-950 via-slate-900 to-gray-900 overflow-hidden pt-24">
       {/* Grid Pattern Background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1f2937_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f2937_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
       
       {/* Animated gradient orbs */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-purple-600/30 to-blue-600/30 rounded-full blur-3xl animate-pulse"></div>
@@ -29,7 +29,7 @@ export default function HeroEvent() {
         {[...Array(20)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-1 h-1 bg-black/20 dark:bg-white/20 rounded-full animate-pulse"
+            className="absolute w-1 h-1 bg-white/20 rounded-full animate-pulse"
             style={{
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
@@ -45,17 +45,19 @@ export default function HeroEvent() {
           {/* Left Content */}
           <div className="space-y-8 lg:col-span-5 lg:pr-6">
             {/* Badge */}
-            <div className="inline-flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-slate-100/80 to-gray-100/80 dark:from-slate-800/80 dark:to-gray-800/80 backdrop-blur-sm rounded-full border border-gray-200/50 dark:border-slate-700/50 shadow-2xl">
+            <div className="inline-flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-slate-800/80 to-gray-800/80 backdrop-blur-sm rounded-full border border-slate-700/50 shadow-2xl">
               <div className="relative">
                 <div className="w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-pulse"></div>
                 <div className="absolute inset-0 w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-ping"></div>
               </div>
-              <span className="text-base font-neue-plak-semibold text-gray-700 dark:text-gray-300">09 de octubre 2025 • Evento gratuito</span>
+              <span className="text-base font-neue-plak-semibold text-gray-300">09 de octubre 2025 • Evento gratuito</span>
             </div>
             
             <div className="space-y-4">
               <h1 className="text-brand-display text-5xl lg:text-6xl leading-none tracking-tight">
-                <span className="block text-gray-800 dark:text-gray-100">Educación que</span>
+                <span className="block text-gray-100">
+                  Educación que
+                </span>
                 <span className="block bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 bg-clip-text text-transparent">
                   conecta con el mundo
                 </span>
@@ -64,7 +66,7 @@ export default function HeroEvent() {
             </div>
             
             {/* Subtitle */}
-            <p className="text-lg lg:text-xl text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
+            <p className="text-lg lg:text-xl text-gray-400 leading-relaxed max-w-2xl">
               Descubre cómo la educación virtual puede abrirte puertas sin fronteras. Este es el inicio de un viaje transformador hacia tu libertad, crecimiento y conexión global.
             </p>
 
@@ -129,6 +131,5 @@ export default function HeroEvent() {
         </a>
       </div>
     </section>
-    
   );
 }

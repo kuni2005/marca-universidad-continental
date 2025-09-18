@@ -40,7 +40,33 @@ export const EventHeader = () => {
             <nav className="bg-[#0B0518] border-b border-purple-900 fixed z-20 w-full shadow-md">
                 <div className="mx-auto max-w-6xl">
                     <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-2">
+                        {/* Versión móvil: Logos separados en extremos */}
+                        <div className="flex items-center w-full justify-between sm:hidden">
+                            <div className="flex items-center">
+                                <Link href="/" aria-label="Ir al inicio" className="pl-3">
+                                    <Image 
+                                        src="/images/img-logo-universidad-continental.png" 
+                                        alt="Logo Universidad Continental" 
+                                        width={140} 
+                                        height={48} 
+                                        className="h-10" 
+                                    />
+                                </Link>
+                            </div>
+
+                            <div className="pr-3">
+                                <Image 
+                                    src="/images/img-logo-modalidad-distancia.png" 
+                                    alt="Logo Modalidad a Distancia" 
+                                    width={90} 
+                                    height={54} 
+                                    className="h-18" 
+                                />
+                            </div>
+                        </div>
+                        
+                        {/* Versión desktop: Layout original con todos los logos juntos */}
+                        <div className="hidden sm:flex items-center space-x-2">
                             <Link href="/" aria-label="Ir al inicio" className="flex items-center">
                                 <Image 
                                     src="/images/img-logo-universidad-continental.png" 
@@ -49,7 +75,7 @@ export const EventHeader = () => {
                                     height={48} 
                                     className="h-9" 
                                 />
-                                <div className="mx-2 h-8 w-px bg-purple-600/50 hidden sm:block"></div>
+                                <div className="mx-2 h-8 w-px bg-purple-600/50"></div>
                                 <Image 
                                     src="/images/img-logo-modalidad-distancia.png" 
                                     alt="Logo Modalidad a Distancia" 
@@ -57,7 +83,7 @@ export const EventHeader = () => {
                                     height={48} 
                                     className="h-20" 
                                 />
-                                <div className="mx-2 h-8 w-px bg-purple-600/50 hidden sm:block"></div>
+                                <div className="mx-2 h-8 w-px bg-purple-600/50"></div>
                                 <Image 
                                     src="/images/img-logo-uclive-1.png" 
                                     alt="Logo UC LIVE" 
@@ -65,7 +91,7 @@ export const EventHeader = () => {
                                     height={48} 
                                     className="h-9" 
                                 />
-                                <span className="hidden sm:inline-block text-sm md:text-base font-bold pl-2 text-fuchsia-500">
+                                <span className="text-sm md:text-base font-bold pl-2 text-fuchsia-500">
                                     <TypingText 
                                         text="Punto de Partida" 
                                         className="bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent" 
