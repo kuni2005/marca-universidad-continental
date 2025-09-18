@@ -24,8 +24,10 @@ export default function Home() {
     <>
       <EventHeader />
       <HeroEvent />
-      <div className="container mx-auto px-4 my-16">
-        <CountdownTimer targetDate={targetDate} />
+      <div className="bg-gradient-to-b from-[#0f172a] via-[#0f172a] to-[#0f1729]">
+        <div className="container mx-auto px-4 py-16">
+          <CountdownTimer targetDate={targetDate} />
+        </div>
       </div>
       <EventInfo />
       <EventServices />

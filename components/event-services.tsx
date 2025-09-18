@@ -7,40 +7,40 @@ export default function EventServices() {
     {
       title: "Charlas inspiradoras",
       icon: <Mic className="w-8 h-8" />,
-      bgClass: "bg-blue-50 dark:bg-blue-950/30",
-      iconClass: "text-blue-600 dark:text-blue-400"
+      bgClass: "bg-blue-950/30",
+      iconClass: "text-blue-400"
     },
     {
       title: "Historias de éxito",
       icon: <Users2 className="w-8 h-8" />,
-      bgClass: "bg-purple-50 dark:bg-purple-950/30",
-      iconClass: "text-purple-600 dark:text-purple-400"
+      bgClass: "bg-purple-950/30",
+      iconClass: "text-purple-400"
     },
     {
       title: "Conducción dinámica",
       icon: <UserCheck className="w-8 h-8" />,
-      bgClass: "bg-pink-50 dark:bg-pink-950/30",
-      iconClass: "text-pink-600 dark:text-pink-400"
+      bgClass: "bg-pink-950/30",
+      iconClass: "text-pink-400"
     },
     {
       title: "Premios exclusivos",
       icon: <Gift className="w-8 h-8" />,
-      bgClass: "bg-cyan-50 dark:bg-cyan-950/30",
-      iconClass: "text-cyan-600 dark:text-cyan-400"
+      bgClass: "bg-cyan-950/30",
+      iconClass: "text-cyan-400"
     },
     {
       title: "Networking global",
       icon: <Globe className="w-8 h-8" />,
-      bgClass: "bg-emerald-50 dark:bg-emerald-950/30",
-      iconClass: "text-emerald-600 dark:text-emerald-400"
+      bgClass: "bg-emerald-950/30",
+      iconClass: "text-emerald-400"
     }
   ]
 
   return (
-    <section className="relative py-16 bg-gray-50 dark:bg-gray-900 overflow-hidden">
+    <section className="relative py-16 bg-gray-900 overflow-hidden">
       {/* Gradient background */}
-      <div className="absolute top-0 -left-80 w-[50rem] h-[50rem] bg-gradient-to-r from-purple-400/5 to-blue-400/5 dark:from-purple-900/20 dark:to-blue-900/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 -right-80 w-[50rem] h-[50rem] bg-gradient-to-r from-pink-400/5 to-purple-400/5 dark:from-pink-900/20 dark:to-purple-900/20 rounded-full blur-3xl"></div>
+      <div className="absolute top-0 -left-80 w-[50rem] h-[50rem] bg-gradient-to-r from-purple-900/20 to-blue-900/20 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 -right-80 w-[50rem] h-[50rem] bg-gradient-to-r from-pink-900/20 to-purple-900/20 rounded-full blur-3xl"></div>
       
       {/* Content */}
       <div className="container relative z-10 mx-auto px-4 sm:px-6">

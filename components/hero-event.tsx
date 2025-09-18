@@ -16,7 +16,7 @@ export default function HeroEvent() {
   }, [])
   
   return (
-    <section id="hero-section" className="relative min-h-screen bg-gradient-to-br from-gray-950 via-slate-900 to-gray-900 overflow-hidden pt-24">
+    <section id="hero-section" className="relative min-h-[80vh] bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#312e81] overflow-hidden pt-24 pb-32">
       {/* Grid Pattern Background */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f2937_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
       

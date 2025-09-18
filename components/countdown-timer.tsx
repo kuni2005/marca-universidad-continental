@@ -40,14 +40,15 @@ export default function CountdownTimer({ targetDate }: CountdownProps) {
   }, [targetDate])
 
   const Separator = () => (
-    <div className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-500 self-center pb-8">
+    <div className="text-5xl md:text-6xl lg:text-7xl font-bold text-white/40 self-center pb-8">
       :
     </div>
   )
 
   return (
-    <div className="w-full bg-gray-950 rounded-lg">
-      <div className="max-w-4xl mx-auto">
+    <div className="relative overflow-hidden">
+      <div className="max-w-4xl mx-auto relative z-10">
+        <h3 className="text-center text-xl md:text-2xl font-neue-plak-semibold text-white mb-8">Tiempo restante para el evento</h3>
         <div className="flex justify-center items-center">
           {/* Days Unit */}
           <div className="flex flex-col items-center px-4 md:px-6">

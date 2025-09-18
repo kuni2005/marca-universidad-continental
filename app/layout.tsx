@@ -62,13 +62,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className="dark" style={{ scrollBehavior: 'smooth', colorScheme: 'dark' }} suppressHydrationWarning>
+    <html lang="es" style={{ scrollBehavior: 'smooth', colorScheme: 'dark' }} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{
           __html: `
-            // Forzar modo oscuro
-            document.documentElement.classList.add('dark');
-            localStorage.setItem('darkMode', 'true');
+            // Ya no necesitamos forzar el modo oscuro, los estilos serán aplicados directamente
+            localStorage.setItem('theme', 'custom-dark');
           `
         }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -77,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/images/img-logo-uclive-1.png" type="image/png" sizes="32x32" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
-      <body className={`min-h-screen bg-gray-950 text-gray-100 font-neue-plak ${inter.variable} ${poppins.variable}`}>
+      <body className={`min-h-screen bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#312e81] text-gray-100 font-neue-plak ${inter.variable} ${poppins.variable}`}>
         <PrivacyPolicyProvider>
           {children}
         </PrivacyPolicyProvider>

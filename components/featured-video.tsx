@@ -11,17 +11,17 @@ export default function FeaturedVideo() {
   }
 
   return (
-    <section id="video" className="relative py-24 bg-white dark:bg-gray-950 overflow-hidden">
+    <section id="video" className="relative py-24 bg-gray-950 overflow-hidden">
       {/* Background elements */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1f2937_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f2937_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
       
       {/* Content */}
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-brand-display text-4xl md:text-5xl mb-6 text-gray-900 dark:text-white">
+          <h2 className="text-brand-display text-4xl md:text-5xl mb-6 text-white">
             ¿Qué es <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500">UC LIVE</span>?
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400">
+          <p className="text-xl text-gray-400">
             Conoce la energía y la experiencia de nuestro evento en este video
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 rounded-full mx-auto mt-8"></div>

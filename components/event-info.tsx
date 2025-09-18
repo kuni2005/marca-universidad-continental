@@ -2,9 +2,9 @@
 
 export default function EventInfo() {
   return (
-    <section id="ponentes" className="relative bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 dark:from-gray-950 dark:via-blue-950/20 dark:to-purple-950/20 overflow-hidden">
+    <section id="ponentes" className="relative bg-gradient-to-br from-[#0f1729] via-blue-950/20 to-purple-950/20 overflow-hidden pt-16">
       {/* Background decorations */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.1),transparent_50%)] dark:bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05),transparent_50%)]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05),transparent_50%)]"></div>
       
       <div className="container relative z-10 mx-auto px-4 sm:px-6 max-w-6xl">
         <div className="text-center mb-12">
@@ -15,10 +15,10 @@ export default function EventInfo() {
             </span>
             Evento en vivo
           </div>
-          <h2 className="text-brand-display text-3xl md:text-4xl mb-3 text-gray-900 dark:text-white">
+          <h2 className="text-brand-display text-3xl md:text-4xl mb-3 text-white">
             Jueves 09 de octubre
           </h2>
-          <div className="flex flex-wrap justify-center items-center gap-6 text-gray-600 dark:text-gray-400">
+          <div className="flex flex-wrap justify-center items-center gap-6 text-gray-400">
             <div className="flex items-center gap-2">
               <svg className="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
@@ -50,13 +50,13 @@ export default function EventInfo() {
             <div className="flex flex-col md:flex-row items-center">
               {/* Content Left */}
               <div className="w-full md:w-1/2 md:pr-12 mb-8 md:mb-0">
-                <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-3xl p-6 shadow-2xl border border-blue-200/50 dark:border-blue-700/50 transform hover:scale-105 transition-all duration-300">
+                <div className="bg-gray-800/70 backdrop-blur-xl rounded-3xl p-6 shadow-2xl border border-blue-700/50 transform hover:scale-105 transition-all duration-300">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="relative flex h-3 w-3">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
                     </div>
-                    <span className="text-sm font-neue-plak-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wide">Anfitrión Principal</span>
+                    <span className="text-sm font-neue-plak-semibold text-blue-400 uppercase tracking-wide">Anfitrión Principal</span>
                   </div>
                   
                   <h3 className="text-brand-heading text-2xl text-gray-900 dark:text-white mb-3">
