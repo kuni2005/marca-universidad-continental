@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Poppins } from 'next/font/google';
 import { PrivacyPolicyProvider } from '@/components/privacy-policy-provider';
 import './globals.css';
+import './force-dark.css';
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -64,17 +65,35 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es" className="dark" style={{ scrollBehavior: 'smooth', colorScheme: 'dark' }} suppressHydrationWarning>
       <head>
+        <meta name="color-scheme" content="dark only" />
+        <meta name="supported-color-schemes" content="dark" />
         <script dangerouslySetInnerHTML={{
           __html: `
-            // Forzar modo oscuro de manera más agresiva
-            document.documentElement.classList.add('dark');
-            document.body.classList.add('dark');
-            localStorage.setItem('darkMode', 'true');
-            
-            // Aplicar estilos inline para forzar los colores oscuros
-            document.documentElement.style.setProperty('--background', '10 10 10');
-            document.documentElement.style.setProperty('--foreground', '240 240 240');
-            document.documentElement.style.setProperty('color-scheme', 'dark');
+            // Forzar modo oscuro ignorando preferencias del sistema
+            (function() {
+              // Añadir clase dark al elemento HTML
+              document.documentElement.classList.add('dark');
+              
+              // Forzar esquema de color oscuro en el sistema
+              document.documentElement.style.colorScheme = 'dark';
+              
+              // Prevenir que el usuario o el sistema cambien a modo claro
+              Object.defineProperty(window, 'matchMedia', {
+                value: function(query) {
+                  return {
+                    matches: query.includes('prefers-color-scheme: dark') ? true : false,
+                    addEventListener: function() {},
+                    removeEventListener: function() {}
+                  };
+                },
+                writable: false
+              });
+              
+              // Evitar el "flash" de contenido en modo claro mientras carga la página
+              var style = document.createElement('style');
+              style.textContent = 'html, body { background-color: #111827 !important; color: #f9fafb !important; }';
+              document.head.appendChild(style);
+            })();
           `
         }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -83,7 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/images/img-logo-uclive-1.png" type="image/png" sizes="32x32" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
-      <body className={`min-h-screen bg-gray-950 text-gray-100 font-neue-plak ${inter.variable} ${poppins.variable}`}>
+      <body className={`min-h-screen dark bg-gray-950 text-gray-100 font-neue-plak ${inter.variable} ${poppins.variable}`}>
         <PrivacyPolicyProvider>
           {children}
         </PrivacyPolicyProvider>
