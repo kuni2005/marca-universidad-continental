@@ -37,10 +37,8 @@ export default function EventServices() {
   ]
 
   return (
-    <section className="relative pt-24 pb-16 bg-[#1e1333] overflow-hidden">
-      {/* Gradient background */}
-      <div className="absolute top-0 -left-80 w-[50rem] h-[50rem] bg-gradient-to-r from-[#8846ff]/20 to-[#3b82f6]/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 -right-80 w-[50rem] h-[50rem] bg-gradient-to-r from-[#ec4899]/20 to-[#8846ff]/20 rounded-full blur-3xl"></div>
+    <section className="relative pt-24 pb-16 bg-[#3A2159] overflow-hidden">
+      {/* Solid background, no gradient effects */}
       
       {/* Content */}
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
