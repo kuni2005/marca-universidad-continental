@@ -1,0 +1,60 @@
+/* Estilos adicionales para forzar el modo oscuro */
+
+html.dark,
+body.dark {
+  background-color: rgb(10, 10, 10) !important;
+  color: rgb(240, 240, 240) !important;
+}
+
+/* Forzar fondos oscuros en elementos importantes */
+.dark .bg-white,
+.dark [class*="bg-gray-1"],
+.dark [class*="bg-gray-2"],
+.dark [class*="bg-gray-3"],
+.dark [class*="bg-zinc-1"],
+.dark [class*="bg-zinc-2"],
+.dark [class*="bg-zinc-3"] {
+  background-color: rgb(17, 24, 39) !important; /* bg-gray-900 */
+}
+
+/* Forzar texto claro */
+.dark .text-black,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700 {
+  color: rgb(229, 231, 235) !important; /* text-gray-200 */
+}
+
+/* Asegurar que los botones y elementos interactivos tengan contraste */
+.dark button,
+.dark [role="button"],
+.dark a {
+  color: inherit !important;
+}
+
+/* Asegurar que los inputs y campos de formulario sean legibles pero consistentes con modo oscuro */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: rgb(42, 48, 60) !important; /* Un gris azulado más claro que bg-gray-800 */
+  color: rgb(255, 255, 255) !important; /* Texto blanco para mejor legibilidad */
+  border-color: rgb(75, 85, 99) !important; /* border-gray-600 */
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2) !important; /* Sutil resplandor azul */
+}
+
+/* Input placeholder más visible */
+.dark input::placeholder,
+.dark textarea::placeholder,
+.dark select::placeholder {
+  color: rgb(156, 163, 175) !important; /* text-gray-400 */
+}
+
+/* Mejorar apariencia de inputs enfocados */
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  background-color: rgb(55, 65, 81) !important; /* Ligeramente más oscuro cuando está enfocado */
+  border-color: rgb(96, 165, 250) !important; /* border-blue-400 */
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3) !important;
+  outline: none !important;
+}
