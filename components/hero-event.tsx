@@ -72,7 +72,7 @@ export default function HeroEvent() {
                 <div className="w-4 h-4 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] rounded-full animate-pulse"></div>
                 <div className="absolute inset-0 w-4 h-4 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] rounded-full animate-ping"></div>
               </div>
-              <span className="text-base font-neue-plak-semibold text-gray-300">09 de octubre 2025 • Evento gratuito</span>
+              <span className="md:text-base text-sm font-neue-plak-semibold text-gray-300">09 de octubre 2025 • Evento gratuito</span>
             </div>
             
             <div className="space-y-4">

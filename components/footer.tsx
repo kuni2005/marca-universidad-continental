@@ -17,7 +17,7 @@ export default function Footer() {
   const socialLinks = [
     {
       name: "TikTok",
-      url: "#",
+      url: "https://www.tiktok.com/@ucontinental?lang=es",
       icon: (
         <div className="w-10 h-10 bg-[#0f172a] rounded-full flex items-center justify-center border border-[#2039a7]/50">
           <svg className="w-5 h-5 text-[#4ce4e0]" viewBox="0 0 24 24" fill="currentColor">
@@ -28,7 +28,7 @@ export default function Footer() {
     },
     {
       name: "Instagram",
-      url: "#",
+      url: "https://www.instagram.com/ucontinental/",
       icon: (
         <div className="w-10 h-10 bg-[#0f172a] rounded-full flex items-center justify-center border border-[#2039a7]/50">
           <svg className="w-5 h-5 text-[#b93afc]" viewBox="0 0 24 24" fill="currentColor">
@@ -39,7 +39,7 @@ export default function Footer() {
     },
     {
       name: "Facebook",
-      url: "#",
+      url: "https://www.facebook.com/ucontinental",
       icon: (
         <div className="w-10 h-10 bg-[#0f172a] rounded-full flex items-center justify-center border border-[#2039a7]/50">
           <svg className="w-5 h-5 text-[#a7e2ff]" viewBox="0 0 24 24" fill="currentColor">
@@ -79,6 +79,8 @@ export default function Footer() {
                   <a
                     key={index}
                     href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="transition-transform hover:scale-110 duration-300"
                     aria-label={social.name}
                   >
