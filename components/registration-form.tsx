@@ -189,7 +189,7 @@ export default function RegistrationForm() {
                 <div className="bg-white/10 p-2 rounded-lg mr-4">
                   <Clock className="w-6 h-6 text-purple-300" />
                 </div>
-                <span>7:00 p.m.</span>
+                <span>Evento Online</span>
               </div>
             </div>
           </div>

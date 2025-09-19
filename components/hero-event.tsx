@@ -2,6 +2,28 @@
 import { Button } from "@/components/ui/button"
 import { useEffect, useState } from "react"
 
+// Componente para animar el texto como si se estuviera escribiendo
+function TypedText({ text, delay = 0 }: { text: string, delay?: number }) {
+  const [displayed, setDisplayed] = useState('');
+  
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      let i = 0;
+      const interval = setInterval(() => {
+        setDisplayed(text.slice(0, i + 1));
+        i++;
+        if (i === text.length) clearInterval(interval);
+      }, 40); // Velocidad de escritura
+      
+      return () => clearInterval(interval);
+    }, delay);
+    
+    return () => clearTimeout(timeout);
+  }, [text, delay]);
+  
+  return <>{displayed}</>;
+}
+
 export default function HeroEvent() {
   const [isVisible, setIsVisible] = useState(true)
   
@@ -21,8 +43,8 @@ export default function HeroEvent() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f2937_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
       
       {/* Animated gradient orbs */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-purple-600/30 to-blue-600/30 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-cyan-500/20 to-pink-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-[#b93afc]/30 to-[#2039a7]/30 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-[#4ce4e0]/20 to-[#60299b]/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
       
       {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden">
@@ -45,36 +67,36 @@ export default function HeroEvent() {
           {/* Left Content */}
           <div className="space-y-8 lg:col-span-5 lg:pr-6">
             {/* Badge */}
-            <div className="inline-flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-slate-800/80 to-gray-800/80 backdrop-blur-sm rounded-full border border-slate-700/50 shadow-2xl">
+            <div className="inline-flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-slate-800/80 to-gray-800/80 backdrop-blur-sm rounded-full border border-slate-700/50 shadow-2xl animate-slide-right">
               <div className="relative">
-                <div className="w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-pulse"></div>
-                <div className="absolute inset-0 w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full animate-ping"></div>
+                <div className="w-4 h-4 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] rounded-full animate-pulse"></div>
+                <div className="absolute inset-0 w-4 h-4 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] rounded-full animate-ping"></div>
               </div>
               <span className="text-base font-neue-plak-semibold text-gray-300">09 de octubre 2025 • Evento gratuito</span>
             </div>
             
             <div className="space-y-4">
               <h1 className="text-brand-display text-5xl lg:text-6xl leading-none tracking-tight">
-                <span className="block text-gray-100">
-                  Educación que
+                <span className="block bg-gradient-to-r from-[#4ce4e0] to-[#a7e2ff] bg-clip-text text-transparent animate-slide-right">
+                  <TypedText text="Educación que" delay={300} />
                 </span>
-                <span className="block bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                  conecta con el mundo
+                <span className="block bg-gradient-to-r from-[#a7e2ff] via-[#b93afc] to-[#4ce4e0] bg-clip-text text-transparent font-bold animate-slide-left">
+                  <TypedText text="conecta con el mundo" delay={800} />
                 </span>
               </h1>
-              <div className="w-32 h-2 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 rounded-full"></div>
+              <div className="w-32 h-2 bg-gradient-to-r from-[#2039a7] via-[#b93afc] to-[#4ce4e0] rounded-full animate-expand-width"></div>
             </div>
             
             {/* Subtitle */}
-            <p className="text-lg lg:text-xl text-gray-400 leading-relaxed max-w-2xl">
-              Descubre cómo la educación virtual puede abrirte puertas sin fronteras. Este es el inicio de un viaje transformador hacia tu libertad, crecimiento y conexión global.
+            <p className="text-lg lg:text-xl text-gray-400 leading-relaxed max-w-2xl animate-slide-right" style={{animationDelay: '0.5s', opacity: 0}}>
+              En la Modalidad a Distancia UC la educación no tiene límites. Descubre cómo aprender desde donde estés puede abrirte puertas sin fronteras y convertirse en el inicio de un viaje transformador hacia tu libertad, crecimiento y proyección global.
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-3 mt-3 mb-10">
+            <div className="flex flex-col sm:flex-row gap-4 pt-3 mt-3 mb-10 animate-slide-right" style={{animationDelay: '0.7s', opacity: 0}}>
               <a
                 href="#registro"
-                className="group inline-flex items-center px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-neue-plak-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 justify-center text-sm sm:text-base"
+                className="group inline-flex items-center px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 bg-gradient-to-r from-[#2039a7] to-[#60299b] text-white font-neue-plak-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 justify-center text-sm sm:text-base"
               >
                 <span className="relative z-10 text-white">VIVE LA EXPERIENCIA AQUÍ</span>
                 <svg className="w-3 h-3 ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -86,15 +108,18 @@ export default function HeroEvent() {
 
           {/* Right Visual - Holographic 3D Image */}
           <div className="relative flex items-center justify-center lg:col-span-7">
-            <div className="relative group transform-gpu hover:rotate-1 transition-all duration-500 cursor-pointer w-full max-w-md mx-auto">
+            <div className="relative group transform-gpu hover:rotate-1 transition-all duration-500 cursor-pointer w-full max-w-md mx-auto animate-slide-left" style={{animationDelay: '0.5s', opacity: 0}}>
               {/* Glow effect */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
+              <div className="absolute -inset-1 bg-gradient-to-r from-[#2039a7] via-[#b93afc] to-[#4ce4e0] rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
               
               {/* 3D effect wrapper */}
               <div className="relative transform-gpu transition-transform duration-700 ease-in-out hover:scale-105">
-                <img 
-                  src="/images/img-logo-uclive-1.png" 
-                  alt="UC LIVE Hero" 
+                <video
+                  src="/images/uclive-video.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
                   className="relative z-10 object-contain w-full h-auto max-h-[300px] sm:max-h-[400px] lg:max-h-[500px] transform-gpu hover:scale-[1.02] transition-all duration-700 rounded-lg mx-auto"
                   style={{
                     filter: "drop-shadow(0 0 15px rgba(139, 92, 246, 0.5))",
@@ -122,7 +147,7 @@ export default function HeroEvent() {
       <div className={`fixed bottom-6 right-6 z-50 transition-all duration-300 ${isVisible ? 'translate-y-32 opacity-0' : 'translate-y-0 opacity-100'}`}>
         <a
           href="#registro"
-          className="group inline-flex items-center px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-neue-plak-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 justify-center text-sm sm:text-base"
+          className="group inline-flex items-center px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 bg-gradient-to-r from-[#2039a7] to-[#60299b] text-white font-neue-plak-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 justify-center text-sm sm:text-base"
         >
           <span className="relative z-10 text-white">VIVE LA EXPERIENCIA AQUÍ</span>
           <svg className="w-3 h-3 sm:w-4 sm:h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

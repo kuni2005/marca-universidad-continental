@@ -5,15 +5,45 @@ import React from 'react'
 
 function TypingText({ text, className }: { text: string, className?: string }) {
   const [displayed, setDisplayed] = React.useState('');
+  
   React.useEffect(() => {
     let i = 0;
+    let isTyping = true; // true = typing, false = erasing
+    let pauseCounter = 0;
+    
     const interval = setInterval(() => {
-      setDisplayed(text.slice(0, i + 1));
-      i++;
-      if (i === text.length) clearInterval(interval);
+      if (isTyping) {
+        // Typing phase
+        setDisplayed(text.slice(0, i + 1));
+        i++;
+        
+        // When finished typing, pause before erasing
+        if (i > text.length) {
+          pauseCounter++;
+          if (pauseCounter > 40) { // ~2 seconds pause
+            isTyping = false;
+            pauseCounter = 0;
+          }
+        }
+      } else {
+        // Erasing phase
+        i--;
+        setDisplayed(text.slice(0, i));
+        
+        // When finished erasing, start typing again
+        if (i === 0) {
+          pauseCounter++;
+          if (pauseCounter > 20) { // ~1 second pause
+            isTyping = true;
+            pauseCounter = 0;
+          }
+        }
+      }
     }, 60);
+    
     return () => clearInterval(interval);
   }, [text]);
+  
   return <span className={className}>{displayed}<span className="animate-pulse">|</span></span>;
 }
 
@@ -85,16 +115,16 @@ export const EventHeader = () => {
                                 />
                                 <div className="mx-2 h-8 w-px bg-purple-600/50"></div>
                                 <Image 
-                                    src="/images/img-logo-uclive-1.png" 
+                                    src="/images/uc-live-2.png" 
                                     alt="Logo UC LIVE" 
                                     width={48} 
                                     height={48} 
                                     className="h-9" 
                                 />
-                                <span className="text-sm md:text-base font-bold pl-2 text-fuchsia-500">
+                                <span className="text-sm md:text-base font-bold pl-2">
                                     <TypingText 
                                         text="Punto de Partida" 
-                                        className="bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent" 
+                                        className="bg-gradient-to-r from-[#a7e2ff] via-[#b93afc] to-[#4ce4e0] bg-clip-text text-transparent [text-shadow:_0_1px_3px_rgb(255_255_255_/_30%)]" 
                                     />
                                 </span>
                             </Link>
@@ -106,10 +136,10 @@ export const EventHeader = () => {
                                     <button
                                         key={index}
                                         onClick={() => handleNavClick(item.href)}
-                                        className="relative text-white hover:text-purple-300 px-3 py-2 text-base font-semibold transition-all duration-300 cursor-pointer"
+                                        className="relative text-white hover:text-[#a7e2ff] px-3 py-2 text-base font-semibold transition-all duration-300 cursor-pointer"
                                     >
                                         {item.name}
-                                        <span className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-purple-500 transform scale-x-0 hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                                        <span className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] transform scale-x-0 hover:scale-x-100 transition-transform duration-300 origin-left"></span>
                                     </button>
                                 ))}
                             </div>

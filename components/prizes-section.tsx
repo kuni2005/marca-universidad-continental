@@ -21,7 +21,7 @@ export default function PrizesSection() {
               <h2 className="text-brand-display text-4xl md:text-5xl text-white mb-6">
                 ¡Gana una{' '}
                 <span className="bg-gradient-to-r from-[#526eff] to-[#a254ff] bg-clip-text text-transparent">
-                  Laptop + Tablet + Kit!
+                  LAPTOP + TABLET + BECAS + KITS y más! 
                 </span>
               </h2>
               
