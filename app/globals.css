@@ -66,6 +66,26 @@
   --uc-pink: #ec4899;     /* pink-500 */
 }
 
+/* Prevent overscroll effects */
+html, body {
+  overscroll-behavior: none;
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+/* Fixed background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
+}
+
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);

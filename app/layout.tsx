@@ -62,7 +62,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" style={{ scrollBehavior: 'smooth', colorScheme: 'dark' }} suppressHydrationWarning>
+    <html lang="es" style={{ scrollBehavior: 'smooth', colorScheme: 'dark', overscrollBehavior: 'none' }} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{
           __html: `
@@ -74,9 +74,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
         <link rel="icon" href="/images/img-favicon.png" type="image/png" sizes="32x32" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
       </head>
-      <body className={`min-h-screen bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#312e81] text-gray-100 font-neue-plak ${inter.variable} ${poppins.variable}`}>
+      <body className={`min-h-screen bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#312e81] text-gray-100 font-neue-plak overflow-x-hidden ${inter.variable} ${poppins.variable}`}>
         <PrivacyPolicyProvider>
           {children}
         </PrivacyPolicyProvider>

@@ -67,30 +67,30 @@ export const EventHeader = () => {
     };
     return (
         <header>
-            <nav className="bg-[#0B0518] border-b border-purple-900 fixed z-20 w-full shadow-md">
-                <div className="mx-auto max-w-6xl">
-                    <div className="flex items-center justify-between">
+            <nav className="bg-[#0B0518] border-b border-purple-900 fixed z-20 w-full shadow-md h-[60px] sm:h-auto">
+                <div className="mx-auto max-w-6xl h-full">
+                    <div className="flex items-center justify-between h-full">
                         {/* Versión móvil: Logos separados en extremos */}
-                        <div className="flex items-center w-full justify-between sm:hidden">
-                            <div className="flex items-center">
-                                <Link href="/" aria-label="Ir al inicio" className="pl-3">
+                        <div className="flex items-center w-full justify-between sm:hidden h-full">
+                            <div className="flex items-center h-full">
+                                <Link href="/" aria-label="Ir al inicio" className="pl-3 h-full flex items-center">
                                     <Image 
                                         src="/images/img-logo-universidad-continental.png" 
                                         alt="Logo Universidad Continental" 
-                                        width={140} 
-                                        height={48} 
-                                        className="h-10" 
+                                        width={120} 
+                                        height={40} 
+                                        className="h-9 w-auto" 
                                     />
                                 </Link>
                             </div>
 
-                            <div className="pr-3">
+                            <div className="pr-3 h-full flex items-center">
                                 <Image 
                                     src="/images/img-logo-modalidad-distancia.png" 
                                     alt="Logo Modalidad a Distancia" 
-                                    width={90} 
-                                    height={54} 
-                                    className="h-18" 
+                                    width={80} 
+                                    height={48} 
+                                    className="h-14 w-auto" 
                                 />
                             </div>
                         </div>
