@@ -90,7 +90,7 @@ export const EventHeader = () => {
                                     alt="Logo Modalidad a Distancia" 
                                     width={80} 
                                     height={48} 
-                                    className="h-14 w-auto" 
+                                    className="h-20 w-auto" 
                                 />
                             </div>
                         </div>

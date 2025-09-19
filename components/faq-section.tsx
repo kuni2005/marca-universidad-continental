@@ -1,9 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
+import { useInView } from '@/lib/useInView'
 
 export default function FaqSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isVisible = useInView(sectionRef, 0.3);
   const faqs = [
     {
       question: "¿Qué necesito para participar?",
@@ -32,7 +35,7 @@ export default function FaqSection() {
   }
 
   return (
-    <section id="faq" className="relative py-16 bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b] overflow-hidden">
+    <section ref={sectionRef} id="faq-section" className="relative py-16 bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b] overflow-hidden">
       {/* Background decorations */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#2039a7_1px,transparent_1px),linear-gradient(to_bottom,#2039a7_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-10"></div>
       
@@ -42,21 +45,21 @@ export default function FaqSection() {
       {/* Content */}
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#b93afc]/20 mb-6">
+          <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#b93afc]/20 mb-6 animate-fade-in-scale ${isVisible ? '' : 'opacity-0'}`}>
             <svg className="w-6 h-6 text-[#4ce4e0]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
           
-          <h2 className="text-brand-display text-3xl md:text-5xl mb-6 text-white">
+          <h2 className={`text-brand-display text-3xl md:text-5xl mb-6 text-white ${isVisible ? 'animate-fade-in-up delay-100' : 'opacity-0'}`}>
             Tu futuro <span className="bg-gradient-to-r from-[#4ce4e0] via-[#b93afc] to-[#a7e2ff] bg-clip-text text-transparent">comienza con un click</span>
           </h2>
           
-          <p className="md:text-xl text-md text-white/80">
+          <p className={`md:text-xl text-md text-white/80 ${isVisible ? 'animate-fade-in-up delay-200' : 'opacity-0'}`}>
             Encuentra respuestas a las dudas más comunes sobre UC LIVE
           </p>
           
-          <div className="w-24 h-1 bg-gradient-to-r from-[#4ce4e0] via-[#b93afc] to-[#a7e2ff] rounded-full mx-auto mt-8"></div>
+          <div className={`w-24 h-1 bg-gradient-to-r from-[#4ce4e0] via-[#b93afc] to-[#a7e2ff] rounded-full mx-auto mt-8 ${isVisible ? 'animate-expand-width' : 'opacity-0'}`} style={{ animationDelay: isVisible ? '0.3s' : '0s' }}></div>
         </div>
         
         {/* FAQ Accordion */}
@@ -68,7 +71,8 @@ export default function FaqSection() {
                 activeIndex === index 
                   ? 'border-[#b93afc]/40 bg-[#1e1b4b]/70 shadow-lg shadow-[#b93afc]/10'
                   : 'border-[#2039a7]/40 bg-[#1e1b4b]/40'
-              } rounded-xl backdrop-blur-sm transition-all duration-300`}
+              } rounded-xl backdrop-blur-sm transition-all duration-300 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}
+              style={{ animationDelay: isVisible ? `${0.4 + index * 0.1}s` : '0s' }}
             >
               {/* Question header - clickable */}
               <button

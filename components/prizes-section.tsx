@@ -2,10 +2,14 @@
 
 import { Gift, Trophy, Star, Sparkles } from 'lucide-react'
 import Image from 'next/image'
+import { useRef } from 'react'
+import { useInView } from '@/lib/useInView'
 
 export default function PrizesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isVisible = useInView(sectionRef, 0.3);
   return (
-    <section id="premios" className="py-12 sm:py-16 md:py-20 bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b]">
+    <section ref={sectionRef} id="premios" className="py-12 sm:py-16 md:py-20 bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b]">
       <div className="container mx-auto px-4 max-w-6xl">
         
         <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
@@ -13,26 +17,26 @@ export default function PrizesSection() {
           {/* Left side - Content */}
           <div className="space-y-8">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] text-white rounded-full text-xs sm:text-sm font-neue-plak-semibold mb-4 sm:mb-6">
+              <div className={`inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] text-white rounded-full text-xs sm:text-sm font-neue-plak-semibold mb-4 sm:mb-6 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
                 <Trophy className="w-3 h-3 sm:w-4 sm:h-4" />
                 Premio Especial
               </div>
               
-              <h2 className="text-brand-display text-3xl sm:text-4xl md:text-5xl text-white mb-4 sm:mb-6">
+              <h2 className={`text-brand-display text-3xl sm:text-4xl md:text-5xl text-white mb-4 sm:mb-6 ${isVisible ? 'animate-fade-in-up delay-100' : 'opacity-0'}`}>
                 ¡Gana una{' '}
                 <span className="bg-gradient-to-r from-[#4ce4e0] via-[#b93afc] to-[#a7e2ff] bg-clip-text text-transparent">
                   LAPTOP + TABLET + BECAS + KITS y más! 
                 </span>
               </h2>
               
-              <p className="text-base sm:text-lg md:text-xl text-white/90 leading-relaxed">
+              <p className={`text-base sm:text-lg md:text-xl text-white/90 leading-relaxed animate-fade-in-up delay-200 ${isVisible ? '' : 'opacity-0'}`}>
                 Kit completo con los dispositivos esenciales para tu éxito académico. Solo registrándote ya estás participando por estos increíbles premios.
               </p>
             </div>
 
             {/* Features */}
             <div className="space-y-4">
-              <div className="flex items-center gap-3">
+              <div className={`flex items-center gap-3 animate-fade-in-up delay-300 ${isVisible ? '' : 'opacity-0'}`}>
                 <div className="w-8 h-8 bg-[#b93afc]/20 rounded-lg flex items-center justify-center">
                   <Star className="w-4 h-4 text-[#b93afc]" />
                 </div>
@@ -41,7 +45,7 @@ export default function PrizesSection() {
                 </span>
               </div>
               
-              <div className="flex items-center gap-3">
+              <div className={`flex items-center gap-3 animate-fade-in-up delay-400 ${isVisible ? '' : 'opacity-0'}`}>
                 <div className="w-8 h-8 bg-[#4ce4e0]/20 rounded-lg flex items-center justify-center">
                   <Sparkles className="w-4 h-4 text-[#4ce4e0]" />
                 </div>
@@ -50,7 +54,7 @@ export default function PrizesSection() {
                 </span>
               </div>
               
-              <div className="flex items-center gap-3">
+              <div className={`flex items-center gap-3 animate-fade-in-up delay-500 ${isVisible ? '' : 'opacity-0'}`}>
                 <div className="w-8 h-8 bg-[#a7e2ff]/20 rounded-lg flex items-center justify-center">
                   <Gift className="w-4 h-4 text-[#a7e2ff]" />
                 </div>
@@ -64,7 +68,7 @@ export default function PrizesSection() {
             <div className="pt-4">
               <a 
                 href="#registro" 
-                className="group inline-flex items-center px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 bg-gradient-to-r from-[#2039a7] to-[#60299b] text-white font-neue-plak-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 justify-center text-sm sm:text-base"
+                className={`group inline-flex items-center px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 bg-gradient-to-r from-[#2039a7] to-[#60299b] text-white font-neue-plak-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 justify-center text-sm sm:text-base animate-fade-in-up delay-600 ${isVisible ? '' : 'opacity-0'}`}
               >
                 <Trophy className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                 <span className="relative z-10 text-white">Participar Ahora</span>
@@ -94,7 +98,7 @@ export default function PrizesSection() {
           </div>
 
           {/* Right side - Image */}
-          <div className="relative mt-6 lg:mt-0">
+          <div className={`relative mt-6 lg:mt-0 animate-fade-in-scale ${isVisible ? '' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
             {/* Decorative elements */}
             <div className="absolute -top-6 -right-6 w-12 h-12 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] rounded-full opacity-20 animate-pulse"></div>
             <div className="absolute -bottom-4 -left-4 w-8 h-8 bg-gradient-to-r from-[#b93afc] to-[#a7e2ff] rounded-full opacity-30 animate-bounce"></div>

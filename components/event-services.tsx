@@ -1,10 +1,13 @@
 'use client'
 
 import { Users2, BookOpen, Gift, Briefcase, Ticket } from "lucide-react"
-import { useState } from "react"
+import { useState, useRef } from "react"
+import { useInView } from "@/lib/useInView"
 
 export default function EventServices() {
   const [activeService, setActiveService] = useState<number | null>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sectionRef, 0.2);
   
   const services = [
     {
@@ -77,19 +80,19 @@ export default function EventServices() {
   );
 
   return (
-    <section className="relative pt-24 pb-16 bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b] overflow-hidden">
+    <section ref={sectionRef} id="services-section" className="relative pt-24 pb-16 bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b] overflow-hidden">
       {/* Background elements */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.08),transparent_50%)]"></div>
-      <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-gradient-to-br from-[#b93afc]/10 to-transparent rounded-full blur-3xl"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-br from-[#4ce4e0]/10 to-transparent rounded-full blur-3xl"></div>
+      <div className={`absolute top-1/2 left-1/4 w-64 h-64 bg-gradient-to-br from-[#b93afc]/10 to-transparent rounded-full blur-3xl ${isInView ? 'opacity-100' : 'opacity-0'} transition-opacity duration-1000`}></div>
+      <div className={`absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-br from-[#4ce4e0]/10 to-transparent rounded-full blur-3xl ${isInView ? 'opacity-100' : 'opacity-0'} transition-opacity duration-1000 delay-300`}></div>
       
       {/* Content */}
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-brand-display text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#4ce4e0] via-[#b93afc] to-[#a7e2ff] inline-block text-transparent bg-clip-text animate-slide-right">
+          <h2 className={`text-brand-display text-4xl md:text-5xl font-bold bg-gradient-to-r from-[#4ce4e0] via-[#b93afc] to-[#a7e2ff] inline-block text-transparent bg-clip-text ${isInView ? 'animate-fade-in' : 'opacity-0'}`}>
              Lo que vivirás en UC LIVE 
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-[#2039a7] via-[#b93afc] to-[#4ce4e0] rounded-full mx-auto mt-4"></div>
+          <div className={`w-24 h-1 bg-gradient-to-r from-[#2039a7] via-[#b93afc] to-[#4ce4e0] rounded-full mx-auto mt-4 ${isInView ? 'animate-expand-width' : 'opacity-0'}`}></div>
         </div>
 
         {/* Services grid - 2 on top, 3 below */}
@@ -97,14 +100,18 @@ export default function EventServices() {
           {/* First row - 2 cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 mb-6 lg:mb-8">
             {services.slice(0, 2).map((service, index) => (
-              <ServiceCard key={index} service={service} index={index} />
+              <div key={index} className={`transform transition-all duration-700 ${isInView ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`} style={{ transitionDelay: `${index * 150}ms` }}>
+                <ServiceCard service={service} index={index} />
+              </div>
             ))}
           </div>
           
           {/* Second row - 3 cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
             {services.slice(2).map((service, index) => (
-              <ServiceCard key={index + 2} service={service} index={index + 2} />
+              <div key={index + 2} className={`transform transition-all duration-700 ${isInView ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`} style={{ transitionDelay: `${(index + 2) * 150}ms` }}>
+                <ServiceCard service={service} index={index + 2} />
+              </div>
             ))}
           </div>
         </div>
@@ -115,24 +122,26 @@ export default function EventServices() {
         {[...Array(15)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-1.5 h-1.5 bg-[#b93afc]/30 rounded-full animate-float"
+            className={`absolute w-1.5 h-1.5 bg-[#b93afc]/30 rounded-full ${isInView ? 'animate-float' : ''}`}
             style={{
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
               animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${10 + Math.random() * 10}s`
+              animationDuration: `${10 + Math.random() * 10}s`,
+              opacity: isInView ? undefined : 0
             }}
           />
         ))}
         {[...Array(10)].map((_, i) => (
           <div
             key={i + 15}
-            className="absolute w-1 h-1 bg-[#4ce4e0]/30 rounded-full animate-float"
+            className={`absolute w-1 h-1 bg-[#4ce4e0]/30 rounded-full ${isInView ? 'animate-float' : ''}`}
             style={{
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
               animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${10 + Math.random() * 10}s`
+              animationDuration: `${10 + Math.random() * 10}s`,
+              opacity: isInView ? undefined : 0
             }}
           />
         ))}

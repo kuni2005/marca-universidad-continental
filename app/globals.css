@@ -268,18 +268,21 @@ body::before {
 
 .animate-slide-right {
   animation: slide-right 0.8s ease forwards;
+  animation-fill-mode: both;
 }
 
 .animate-slide-left {
   animation: slide-left 0.8s ease forwards;
   animation-delay: 0.3s;
   opacity: 0;
+  animation-fill-mode: both;
 }
 
 .animate-expand-width {
   animation: expand-width 1s ease forwards;
   animation-delay: 0.6s;
   opacity: 0;
+  animation-fill-mode: both;
 }
 
 @keyframes float {
@@ -299,4 +302,74 @@ body::before {
 
 .animate-float {
   animation: float 8s ease-in-out infinite;
+}
+
+/* Nuevas animaciones para las secciones */
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-scale {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fade-in-up 0.8s ease-out forwards;
+  animation-fill-mode: both;
+}
+
+.animate-fade-in-scale {
+  opacity: 0;
+  animation: fade-in-scale 0.8s ease-out forwards;
+  animation-fill-mode: both;
+}
+
+.animate-fade-in {
+  opacity: 0;
+  animation: fade-in 0.8s ease-out forwards;
+  animation-fill-mode: both;
+}
+
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
 }

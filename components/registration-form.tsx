@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { useInView } from '@/lib/useInView'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Calendar, Clock, User, Mail, School, BookOpen, ArrowRight, Phone, MapPin, CheckSquare } from 'lucide-react'
@@ -23,6 +24,8 @@ export default function RegistrationForm() {
   const [submitted, setSubmitted] = useState(false)
   const [privacyPolicyAccepted, setPrivacyPolicyAccepted] = useState(false)
   const [isPrivacyPolicyModalOpen, setIsPrivacyPolicyModalOpen] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null);
+  const isVisible = useInView(sectionRef, 0.3);
   
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target
@@ -154,7 +157,7 @@ export default function RegistrationForm() {
   ]
 
   return (
-    <section id="registro" className="relative py-24 bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b] overflow-hidden">
+    <section ref={sectionRef} id="registro" className="relative py-24 bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b] overflow-hidden">
       {/* Background elements */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#2039a7_1px,transparent_1px),linear-gradient(to_bottom,#2039a7_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-10"></div>
       
@@ -167,25 +170,25 @@ export default function RegistrationForm() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Left content - Text */}
           <div className="text-white">
-            <h2 className="text-brand-display text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight">
+            <h2 className={`text-brand-display text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
               Tu futuro{' '}
               <span className="bg-gradient-to-r from-[#4ce4e0] via-[#b93afc] to-[#a7e2ff] bg-clip-text text-transparent">
                 comienza con un click
               </span>
             </h2>
             
-            <p className="md:text-lg text-md text-white/80 mb-8">
+            <p className={`md:text-lg text-md text-white/80 mb-8 ${isVisible ? 'animate-fade-in-up delay-100' : 'opacity-0'}`}>
               Regístrate ahora y asegura tu lugar en este evento único que te ayudará a encontrar tu camino profesional.
             </p>
             
             <div className="space-y-4">
-              <div className="flex items-center">
+              <div className={`flex items-center ${isVisible ? 'animate-fade-in-up delay-200' : 'opacity-0'}`}>
                 <div className="bg-[#b93afc]/20 p-2 rounded-lg mr-4">
                   <Calendar className="w-6 h-6 text-[#4ce4e0]" />
                 </div>
                 <span>Jueves 09 de octubre de 2025</span>
               </div>
-              <div className="flex items-center">
+              <div className={`flex items-center ${isVisible ? 'animate-fade-in-up delay-300' : 'opacity-0'}`}>
                 <div className="bg-[#4ce4e0]/20 p-2 rounded-lg mr-4">
                   <Clock className="w-6 h-6 text-[#b93afc]" />
                 </div>
@@ -195,7 +198,7 @@ export default function RegistrationForm() {
           </div>
           
           {/* Right content - Form */}
-          <div className="bg-[#1e1b4b]/60 backdrop-blur-xl border border-[#2039a7]/40 rounded-2xl p-8 shadow-xl shadow-[#b93afc]/10">
+          <div className={`bg-[#1e1b4b]/60 backdrop-blur-xl border border-[#2039a7]/40 rounded-2xl p-8 shadow-xl shadow-[#b93afc]/10 animate-fade-in-scale ${isVisible ? '' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
             {submitted ? (
               <div className="text-center py-12">
                 <div className="mx-auto w-16 h-16 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] rounded-full flex items-center justify-center mb-6">

@@ -17,12 +17,13 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "UC LIVE: Punto de Partida | Universidad Continental",
-  description: "Experiencia virtual gratuita para estudiantes que exploran su futuro profesional. Únete a nosotros el 21 de septiembre de 2025 y descubre tu vocación con expertos de la Universidad Continental.",
-  keywords: "UC LIVE, Universidad Continental, orientación vocacional, carreras universitarias, evento virtual, educación superior, profesiones del futuro, talleres universitarios, conferencias educativas",
-  authors: [{ name: "Universidad Continental" }],
+  title: "UC LIVE: Punto de Partida | Universidad Continental 2025",
+  description: "Experiencia virtual gratuita para estudiantes que exploran su futuro profesional. Únete a nosotros el 21 de septiembre de 2025 y descubre tu vocación con expertos de la Universidad Continental. Evento online con talleres interactivos y orientación personalizada.",
+  keywords: "UC LIVE, Universidad Continental, orientación vocacional, carreras universitarias, evento virtual, educación superior, profesiones del futuro, talleres universitarios, conferencias educativas, orientación profesional, Perú, educación 2025",
+  authors: [{ name: "Universidad Continental", url: "https://www.continental.edu.pe" }],
   creator: "Universidad Continental",
   publisher: "Universidad Continental",
+  category: "Educación superior",
   formatDetection: {
     email: false,
     telephone: false,
@@ -38,23 +39,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "es_PE",
-    url: "https://www.continental.edu.pe/",
-    title: "UC LIVE: Punto de Partida | Universidad Continental",
-    description: "Experiencia virtual gratuita para estudiantes que exploran su futuro profesional. Únete a nosotros el 21 de septiembre de 2025.",
+    url: "https://www.continental.edu.pe/uc-live/",
+    title: "UC LIVE: Punto de Partida | Universidad Continental 2025",
+    description: "Experiencia virtual gratuita para estudiantes que exploran su futuro profesional. Únete a nosotros el 21 de septiembre de 2025. Talleres, orientación vocacional y mucho más.",
     siteName: "Universidad Continental",
     images: [
       {
         url: "/images/img-logo-uclive-1.png",
-        width: 800,
-        height: 600,
-        alt: "UC LIVE Universidad Continental",
+        width: 1200,
+        height: 630,
+        alt: "UC LIVE Universidad Continental 2025",
       }
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "UC LIVE: Punto de Partida | Universidad Continental",
-    description: "Experiencia virtual gratuita para estudiantes que exploran su futuro profesional. Únete a nosotros el 21 de septiembre de 2025.",
+    site: "@U_Continental",
+    title: "UC LIVE: Punto de Partida | Universidad Continental 2025",
+    description: "Experiencia virtual gratuita para estudiantes que exploran su futuro profesional. Únete a nosotros el 21 de septiembre de 2025. #UCLive #EducaciónSuperior",
     images: ["/images/img-logo-uclive-1.png"],
     creator: "@U_Continental",
   },
@@ -73,8 +75,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        <link rel="icon" href="/images/img-favicon.png" type="image/png" sizes="any" />
         <link rel="icon" href="/images/img-favicon.png" type="image/png" sizes="32x32" />
+        <link rel="icon" href="/images/img-favicon.png" sizes="192x192" />
+        <link rel="apple-touch-icon" href="/images/img-favicon.png" />
+        <link rel="manifest" href="/manifest.json" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="theme-color" content="#b93afc" />
       </head>
       <body className={`min-h-screen bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#312e81] text-gray-100 font-neue-plak overflow-x-hidden ${inter.variable} ${poppins.variable}`}>
         <PrivacyPolicyProvider>

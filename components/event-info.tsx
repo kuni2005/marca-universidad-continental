@@ -1,23 +1,28 @@
 'use client'
 
 import { User } from 'lucide-react'
+import { useRef } from 'react'
+import { useInView } from '@/lib/useInView'
 
 export default function EventInfo() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isVisible = useInView(sectionRef, 0.3);
+  
   return (
-    <section id="ponentes" className="relative bg-gradient-to-br from-[#0f1729] via-blue-950/20 to-purple-950/20 overflow-hidden pt-16">
+    <section ref={sectionRef} id="ponentes" className="relative bg-gradient-to-br from-[#0f1729] via-blue-950/20 to-purple-950/20 overflow-hidden pt-16">
       {/* Background decorations */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05),transparent_50%)]"></div>
       
       <div className="container relative z-10 mx-auto px-4 sm:px-6 max-w-6xl mb-10">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-full text-sm font-neue-plak-semibold mb-4">
+          <div className={`inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-full text-sm font-neue-plak-semibold mb-4 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+              <span className={`${isVisible ? 'animate-ping' : ''} absolute inline-flex h-full w-full rounded-full bg-white opacity-75`}></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
             </span>
             Evento en vivo
           </div>
-          <h2 className="text-brand-display text-3xl md:text-4xl mb-3 text-white">
+          <h2 className={`text-brand-display text-3xl md:text-4xl mb-3 text-white ${isVisible ? 'animate-fade-in-up delay-100' : 'opacity-0'}`}>
             Jueves 09 de octubre
           </h2>
           <div className="flex flex-wrap justify-center items-center gap-6 text-gray-400">
@@ -51,7 +56,7 @@ export default function EventInfo() {
           <div className="relative mb-12 md:mb-20">
             <div className="flex flex-col md:flex-row items-center">
               {/* Content Left */}
-              <div className="w-full md:w-1/2 md:pr-12 mb-8 md:mb-0">
+              <div className={`w-full md:w-1/2 md:pr-12 mb-8 md:mb-0 animate-slide-right ${isVisible ? '' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
                 <div className="bg-[#1e293b] backdrop-blur-xl rounded-3xl p-6 shadow-2xl border border-blue-700/50 transform hover:scale-105 transition-all duration-300">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="relative flex h-3 w-3">
@@ -112,7 +117,7 @@ export default function EventInfo() {
               <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full border-4 border-white dark:border-gray-900 shadow-lg hidden md:block z-10"></div>
               
               {/* Image Right */}
-              <div className="w-full md:w-1/2 md:pl-12">
+              <div className={`w-full md:w-1/2 md:pl-12 animate-slide-left ${isVisible ? '' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
                 <div className="relative group">
                   <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-300"></div>
                   <div className="relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden">
@@ -131,7 +136,7 @@ export default function EventInfo() {
           <div className="relative">
             <div className="flex flex-col md:flex-row-reverse items-center">
               {/* Content Right */}
-              <div className="w-full md:w-1/2 md:pl-12 mb-8 md:mb-0">
+              <div className={`w-full md:w-1/2 md:pl-12 mb-8 md:mb-0 animate-slide-left ${isVisible ? '' : 'opacity-0'}`} style={{ animationDelay: '0.6s' }}>
                 <div className="bg-[#1e293b] backdrop-blur-xl rounded-3xl p-6 shadow-2xl border border-purple-700/50 transform hover:scale-105 transition-all duration-300">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="relative flex h-3 w-3">
@@ -196,7 +201,7 @@ export default function EventInfo() {
               <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full border-4 border-white dark:border-gray-900 shadow-lg hidden md:block z-10"></div>
               
               {/* Image Left */}
-              <div className="w-full md:w-1/2 md:pr-12">
+              <div className={`w-full md:w-1/2 md:pr-12 animate-slide-right ${isVisible ? '' : 'opacity-0'}`} style={{ animationDelay: '0.8s' }}>
                 <div className="relative group">
                   <div className="absolute -inset-1 bg-gradient-to-r from-purple-500 to-blue-600 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-300"></div>
                   <div className="relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden">

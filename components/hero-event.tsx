@@ -1,12 +1,15 @@
 'use client'
 import { Button } from "@/components/ui/button"
-import { useEffect, useState } from "react"
+import { useEffect, useState, useRef } from "react"
+import { useInView } from "@/lib/useInView"
 
 // Componente para animar el texto como si se estuviera escribiendo
-function TypedText({ text, delay = 0 }: { text: string, delay?: number }) {
+function TypedText({ text, delay = 0, isVisible = false }: { text: string, delay?: number, isVisible?: boolean }) {
   const [displayed, setDisplayed] = useState('');
   
   useEffect(() => {
+    if (!isVisible) return; // No iniciar la animación hasta que sea visible
+    
     const timeout = setTimeout(() => {
       let i = 0;
       const interval = setInterval(() => {
@@ -19,13 +22,15 @@ function TypedText({ text, delay = 0 }: { text: string, delay?: number }) {
     }, delay);
     
     return () => clearTimeout(timeout);
-  }, [text, delay]);
+  }, [text, delay, isVisible]);
   
   return <>{displayed}</>;
 }
 
 export default function HeroEvent() {
-  const [isVisible, setIsVisible] = useState(true)
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, 0.1);
+  const [isVisible, setIsVisible] = useState(true);
   
   useEffect(() => {
     const handleScroll = () => {
@@ -38,20 +43,20 @@ export default function HeroEvent() {
   }, [])
   
   return (
-    <section id="hero-section" className="relative min-h-[80vh] bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#312e81] overflow-hidden pt-24 pb-32">
+    <section ref={sectionRef} id="hero-section" className="relative min-h-[80vh] bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#312e81] overflow-hidden pt-24 pb-32">
       {/* Grid Pattern Background */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f2937_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
       
-      {/* Animated gradient orbs */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-[#b93afc]/30 to-[#2039a7]/30 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-[#4ce4e0]/20 to-[#60299b]/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      {/* Animated gradient orbs - only animate when in view */}
+      <div className={`absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-[#b93afc]/30 to-[#2039a7]/30 rounded-full blur-3xl ${isInView ? 'animate-pulse' : ''}`}></div>
+      <div className={`absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-[#4ce4e0]/20 to-[#60299b]/20 rounded-full blur-3xl ${isInView ? 'animate-pulse delay-1000' : ''}`}></div>
       
       {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(20)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-1 h-1 bg-white/20 rounded-full animate-pulse"
+            className={`absolute w-1 h-1 bg-white/20 rounded-full ${isInView ? 'animate-pulse' : ''}`}
             style={{
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
@@ -67,33 +72,33 @@ export default function HeroEvent() {
           {/* Left Content */}
           <div className="space-y-8 lg:col-span-5 lg:pr-6">
             {/* Badge */}
-            <div className="inline-flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-slate-800/80 to-gray-800/80 backdrop-blur-sm rounded-full border border-slate-700/50 shadow-2xl animate-slide-right">
+            <div className={`inline-flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-slate-800/80 to-gray-800/80 backdrop-blur-sm rounded-full border border-slate-700/50 shadow-2xl ${isInView ? 'animate-slide-right' : 'opacity-0'}`}>
               <div className="relative">
-                <div className="w-4 h-4 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] rounded-full animate-pulse"></div>
-                <div className="absolute inset-0 w-4 h-4 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] rounded-full animate-ping"></div>
+                <div className={`w-4 h-4 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] rounded-full ${isInView ? 'animate-pulse' : ''}`}></div>
+                <div className={`absolute inset-0 w-4 h-4 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] rounded-full ${isInView ? 'animate-ping' : ''}`}></div>
               </div>
               <span className="md:text-base text-sm font-neue-plak-semibold text-gray-300">09 de octubre 2025 • Evento gratuito</span>
             </div>
             
             <div className="space-y-4">
               <h1 className="text-brand-display text-5xl lg:text-6xl leading-none tracking-tight">
-                <span className="block bg-gradient-to-r from-[#4ce4e0] to-[#a7e2ff] bg-clip-text text-transparent animate-slide-right">
-                  <TypedText text="Educación que" delay={300} />
+                <span className={`block bg-gradient-to-r from-[#4ce4e0] to-[#a7e2ff] bg-clip-text text-transparent ${isInView ? 'animate-slide-right' : 'opacity-0'}`}>
+                  <TypedText text="Educación que" delay={300} isVisible={isInView} />
                 </span>
-                <span className="block bg-gradient-to-r from-[#a7e2ff] via-[#b93afc] to-[#4ce4e0] bg-clip-text text-transparent font-bold animate-slide-left">
-                  <TypedText text="conecta con el mundo" delay={800} />
+                <span className={`block bg-gradient-to-r from-[#a7e2ff] via-[#b93afc] to-[#4ce4e0] bg-clip-text text-transparent font-bold ${isInView ? 'animate-slide-left' : 'opacity-0'}`}>
+                  <TypedText text="conecta con el mundo" delay={800} isVisible={isInView} />
                 </span>
               </h1>
-              <div className="w-32 h-2 bg-gradient-to-r from-[#2039a7] via-[#b93afc] to-[#4ce4e0] rounded-full animate-expand-width"></div>
+              <div className={`w-32 h-2 bg-gradient-to-r from-[#2039a7] via-[#b93afc] to-[#4ce4e0] rounded-full ${isInView ? 'animate-expand-width' : 'opacity-0'}`}></div>
             </div>
             
             {/* Subtitle */}
-            <p className="text-lg lg:text-xl text-gray-400 leading-relaxed max-w-2xl animate-slide-right" style={{animationDelay: '0.5s', opacity: 0}}>
+            <p className={`text-lg lg:text-xl text-gray-400 leading-relaxed max-w-2xl ${isInView ? 'animate-slide-right' : 'opacity-0'}`} style={{animationDelay: isInView ? '0.5s' : '0s'}}>
               En la Modalidad a Distancia UC la educación no tiene límites. Descubre cómo aprender desde donde estés puede abrirte puertas sin fronteras y convertirse en el inicio de un viaje transformador hacia tu libertad, crecimiento y proyección global.
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 pt-3 mt-3 mb-10 animate-slide-right" style={{animationDelay: '0.7s', opacity: 0}}>
+            <div className={`flex flex-col sm:flex-row gap-4 pt-3 mt-3 mb-10 ${isInView ? 'animate-slide-right' : 'opacity-0'}`} style={{animationDelay: isInView ? '0.7s' : '0s'}}>
               <a
                 href="#registro"
                 className="group inline-flex items-center px-4 py-3 sm:px-6 sm:py-3 lg:px-8 lg:py-4 bg-gradient-to-r from-[#2039a7] to-[#60299b] text-white font-neue-plak-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 justify-center text-sm sm:text-base"
@@ -108,9 +113,9 @@ export default function HeroEvent() {
 
           {/* Right Visual - Holographic 3D Image */}
           <div className="relative flex items-center justify-center lg:col-span-7">
-            <div className="relative group transform-gpu hover:rotate-1 transition-all duration-500 cursor-pointer w-full max-w-md mx-auto animate-slide-left" style={{animationDelay: '0.5s', opacity: 0}}>
+            <div className={`relative group transform-gpu hover:rotate-1 transition-all duration-500 cursor-pointer w-full max-w-md mx-auto ${isInView ? 'animate-slide-left' : 'opacity-0'}`} style={{animationDelay: isInView ? '0.5s' : '0s'}}>
               {/* Glow effect */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-[#2039a7] via-[#b93afc] to-[#4ce4e0] rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
+              <div className={`absolute -inset-1 bg-gradient-to-r from-[#2039a7] via-[#b93afc] to-[#4ce4e0] rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 ${isInView ? 'animate-pulse' : ''}`}></div>
               
               {/* 3D effect wrapper */}
               <div className="relative transform-gpu transition-transform duration-700 ease-in-out hover:scale-105">
@@ -120,6 +125,8 @@ export default function HeroEvent() {
                   loop
                   muted
                   playsInline
+                  aria-label="Video promocional de UC LIVE"
+                  title="UC LIVE: Punto de Partida - Universidad Continental"
                   className="relative z-10 object-contain w-full h-auto max-h-[300px] sm:max-h-[400px] lg:max-h-[500px] transform-gpu hover:scale-[1.02] transition-all duration-700 rounded-lg mx-auto"
                   style={{
                     filter: "drop-shadow(0 0 15px rgba(139, 92, 246, 0.5))",

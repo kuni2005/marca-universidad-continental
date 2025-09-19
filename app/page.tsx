@@ -8,12 +8,16 @@ import FaqSection from "@/components/faq-section";
 import RegistrationForm from "@/components/registration-form";
 import Footer from "@/components/footer";
 import CountdownTimer from "@/components/countdown-timer";
+import JsonLd from "@/components/json-ld";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "UC LIVE: Punto de Partida | Universidad Continental",
-  description: "Experiencia virtual gratuita para estudiantes que exploran su futuro profesional. Únete a nosotros el 21 de septiembre de 2025.",
-  keywords: "UC LIVE, orientación vocacional, evento virtual educativo, Universidad Continental, carreras universitarias",
+  title: "UC LIVE: Punto de Partida | Universidad Continental 2025",
+  description: "Experiencia virtual gratuita para estudiantes que exploran su futuro profesional. Únete a nosotros el 21 de septiembre de 2025. Talleres interactivos, charlas con expertos y orientación vocacional personalizada.",
+  keywords: "UC LIVE, orientación vocacional, evento virtual educativo, Universidad Continental, carreras universitarias, educación superior Perú, talleres universitarios, futuro profesional, carreras del futuro",
+  alternates: {
+    canonical: "https://www.continental.edu.pe/uc-live/",
+  },
 };
 
 export default function Home() {
@@ -22,6 +26,7 @@ export default function Home() {
   
   return (
     <>
+      <JsonLd />
       <EventHeader />
       <HeroEvent />
       <CountdownTimer targetDate={targetDate} />
