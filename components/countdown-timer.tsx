@@ -90,8 +90,8 @@ export default function CountdownTimer({ targetDate }: CountdownProps) {
             <div className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-neue-plak-bold bg-gradient-to-r from-[#b93afc] to-[#4ce4e0] bg-clip-text text-transparent">
               {timeLeft.days.toString().padStart(2, '0')}
             </div>
-            <div className="mt-1 text-[10px] sm:text-xs text-gray-400">
-              días restantes
+            <div className="mt-1 text-[10px] sm:text-xs text-gray-400 h-4 flex items-center">
+              días
             </div>
           </div>
           
@@ -107,8 +107,8 @@ export default function CountdownTimer({ targetDate }: CountdownProps) {
             <div className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-neue-plak-bold bg-gradient-to-r from-[#4ce4e0] to-[#a7e2ff] bg-clip-text text-transparent">
               {timeLeft.hours.toString().padStart(2, '0')}
             </div>
-            <div className="mt-1 text-[10px] sm:text-xs text-gray-400">
-              horas restando
+            <div className="mt-1 text-[10px] sm:text-xs text-gray-400 h-4 flex items-center">
+              horas
             </div>
           </div>
           
@@ -124,8 +124,8 @@ export default function CountdownTimer({ targetDate }: CountdownProps) {
             <div className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-neue-plak-bold bg-gradient-to-r from-[#a7e2ff] to-[#60299b] bg-clip-text text-transparent">
               {timeLeft.minutes.toString().padStart(2, '0')}
             </div>
-            <div className="mt-1 text-[10px] sm:text-xs text-gray-400">
-              minutos restando
+            <div className="mt-1 text-[10px] sm:text-xs text-gray-400 h-4 flex items-center">
+              minutos
             </div>
           </div>
           
@@ -141,8 +141,8 @@ export default function CountdownTimer({ targetDate }: CountdownProps) {
             <div className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-neue-plak-bold bg-gradient-to-r from-[#60299b] to-[#b93afc] bg-clip-text text-transparent">
               {timeLeft.seconds.toString().padStart(2, '0')}
             </div>
-            <div className="mt-1 text-[10px] sm:text-xs text-gray-400">
-              segundos restando
+            <div className="mt-1 text-[10px] sm:text-xs text-gray-400 h-4 flex items-center">
+              segundos
             </div>
           </div>
         </div>

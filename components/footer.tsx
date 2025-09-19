@@ -51,9 +51,7 @@ export default function Footer() {
   ]
 
   const legalLinks = [
-    { name: "Términos y Condiciones", url: "#", action: null },
     { name: "Política de Privacidad", url: "#", action: () => document.dispatchEvent(new Event('open-privacy-policy')) },
-    { name: "Soporte", url: "#", action: null }
   ]
 
   return (
