@@ -10,6 +10,7 @@ export async function POST(request: NextRequest) {
       apellido_materno: formData.apellido_materno,
       email: formData.email,
       celular: formData.celular,
+      dni: formData.dni,
       fecha: "2000-01-01",
       modalidad: "DIS",
       sede: "S01",

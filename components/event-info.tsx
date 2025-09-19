@@ -213,7 +213,7 @@ export default function EventInfo() {
                   <div className="absolute -inset-1 bg-gradient-to-r from-purple-500 to-blue-600 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-300"></div>
                   <div className="relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden">
                     <img 
-                      src="/images/img-pedro-espinoza.jpg" 
+                      src="/images/img-pedro-invitado.jpeg" 
                       alt="Pedro David Espinoza" 
                       className="w-full h-1/2 object-cover object-center"
                     />

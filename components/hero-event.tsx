@@ -27,6 +27,95 @@ function TypedText({ text, delay = 0, isVisible = false }: { text: string, delay
   return <>{displayed}</>;
 }
 
+// Componente para el reproductor de video que siempre se reproduce automáticamente
+function VideoPlayer() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  
+  // Intentar reproducir el video automáticamente con diferentes estrategias
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    
+    // Función que intentará reproducir el video con múltiples intentos
+    const forceAutoplay = async () => {
+      try {
+        // Primer intento de reproducción
+        await video.play();
+        console.log('Reproducción automática exitosa');
+      } catch (error) {
+        console.log('Intentando reproducción automática con otra estrategia');
+        
+        // Programamos múltiples intentos de reproducción
+        const playAttempts = [100, 500, 1000, 2000, 3000];
+        
+        playAttempts.forEach(timeout => {
+          setTimeout(() => {
+            video.play().catch(() => {
+              // Silenciar errores para evitar spam en la consola
+            });
+          }, timeout);
+        });
+        
+        // Agregar event listeners para interacciones del usuario
+        const playOnInteraction = () => {
+          video.play().catch(() => {});
+          
+          // Eliminar los event listeners después del primer intento
+          ['touchstart', 'click', 'scroll'].forEach(event => {
+            document.removeEventListener(event, playOnInteraction);
+          });
+        };
+        
+        ['touchstart', 'click', 'scroll'].forEach(event => {
+          document.addEventListener(event, playOnInteraction, { once: true });
+        });
+      }
+    };
+    
+    // Intentar reproducir cuando el componente se monte
+    forceAutoplay();
+    
+    // Intentar reproducir cuando el video esté cargado
+    video.addEventListener('loadeddata', forceAutoplay);
+    
+    // Intentar reproducir cuando cambie la visibilidad de la página
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        video.play().catch(() => {});
+      }
+    });
+    
+    // Limpiar event listeners
+    return () => {
+      video.removeEventListener('loadeddata', forceAutoplay);
+    };
+  }, []);
+  
+  return (
+    <div className="relative">
+      <video
+        ref={videoRef}
+        src="/images/uclive-video.mp4"
+        loop
+        muted
+        playsInline
+        autoPlay
+        webkit-playsinline="true"
+        x5-playsinline="true"
+        x5-video-player-type="h5"
+        x5-video-player-fullscreen="true"
+        aria-label="Video promocional de UC LIVE"
+        title="UC LIVE: Punto de Partida - Universidad Continental"
+        className="relative z-10 object-contain w-full h-auto max-h-[300px] sm:max-h-[400px] lg:max-h-[500px] transform-gpu hover:scale-[1.02] transition-all duration-700 rounded-lg mx-auto"
+        style={{
+          filter: "drop-shadow(0 0 15px rgba(139, 92, 246, 0.5))",
+          transform: "perspective(1000px) rotateY(-5deg)",
+        }}
+      />
+    </div>
+  );
+}
+
 export default function HeroEvent() {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, 0.1);
@@ -94,7 +183,7 @@ export default function HeroEvent() {
             
             {/* Subtitle */}
             <p className={`text-lg lg:text-xl text-gray-400 leading-relaxed max-w-2xl ${isInView ? 'animate-slide-right' : 'opacity-0'}`} style={{animationDelay: isInView ? '0.5s' : '0s'}}>
-              En la Modalidad a Distancia UC la educación no tiene límites. Descubre cómo aprender desde donde estés puede abrirte puertas sin fronteras y convertirse en el inicio de un viaje transformador hacia tu libertad, crecimiento y proyección global.
+              En la Modalidad a Distancia UC, la educación no tiene límites. Aprende desde donde estés y abre puertas sin fronteras hacia un viaje transformador de libertad, crecimiento y proyección global.
             </p>
 
             {/* CTA Buttons */}
@@ -119,20 +208,7 @@ export default function HeroEvent() {
               
               {/* 3D effect wrapper */}
               <div className="relative transform-gpu transition-transform duration-700 ease-in-out hover:scale-105">
-                <video
-                  src="/images/uclive-video.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  aria-label="Video promocional de UC LIVE"
-                  title="UC LIVE: Punto de Partida - Universidad Continental"
-                  className="relative z-10 object-contain w-full h-auto max-h-[300px] sm:max-h-[400px] lg:max-h-[500px] transform-gpu hover:scale-[1.02] transition-all duration-700 rounded-lg mx-auto"
-                  style={{
-                    filter: "drop-shadow(0 0 15px rgba(139, 92, 246, 0.5))",
-                    transform: "perspective(1000px) rotateY(-5deg)",
-                  }}
-                />
+                <VideoPlayer />
                 
                 {/* Reflective surface */}
                 <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-purple-600/30 to-transparent rounded-b-lg"></div>

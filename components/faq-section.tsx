@@ -113,8 +113,8 @@ export default function FaqSection() {
         <div className="mt-12 text-center">
           <p className="text-white/80">
             ¿Tienes más preguntas? Escríbenos a{' '}
-            <a href="mailto:uclive@continental.edu.pe" className="text-[#4ce4e0] hover:underline hover:text-[#a7e2ff] transition-colors">
-              uclive@continental.edu.pe
+            <a href="mailto:marcadistancia@continental.edu.pe" className="text-[#4ce4e0] hover:underline hover:text-[#a7e2ff] transition-colors">
+              marcadistancia@continental.edu.pe
             </a>
           </p>
         </div>

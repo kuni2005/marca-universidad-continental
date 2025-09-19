@@ -16,6 +16,7 @@ export default function RegistrationForm() {
     apellido_materno: '',
     email: '',
     celular: '',
+    dni: '',
     carrera: '',
     ciudad: ''
   })
@@ -44,6 +45,7 @@ export default function RegistrationForm() {
         apellido_materno: formData.apellido_materno,
         email: formData.email,
         celular: formData.celular,
+        dni: formData.dni,
         fecha: "2000-01-01",
         modalidad: "DIS",
         sede: "501",
@@ -310,6 +312,27 @@ export default function RegistrationForm() {
                   
                   <div>
                     <label className="flex items-center text-white mb-2 text-sm">
+                      <User className="w-4 h-4 mr-2 text-[#4ce4e0]" />
+                      DNI
+                    </label>
+                    <input
+                      type="text"
+                      name="dni"
+                      value={formData.dni}
+                      onChange={handleChange}
+                      required
+                      minLength={8}
+                      maxLength={8}
+                      pattern="\d{8}"
+                      className="w-full p-3 bg-[#2039a7]/20 border border-[#4ce4e0]/30 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-[#4ce4e0] focus:border-transparent transition-all"
+                      placeholder="12345678"
+                    />
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="flex items-center text-white mb-2 text-sm">
                       <MapPin className="w-4 h-4 mr-2 text-[#4ce4e0]" />
                       Ciudad
                     </label>
@@ -332,32 +355,31 @@ export default function RegistrationForm() {
                       ))}
                     </select>
                   </div>
-                </div>
-                
-                {/* Carrera - Fila completa */}
-                <div>
-                  <label className="flex items-center text-white mb-2 text-sm">
-                    <BookOpen className="w-4 h-4 mr-2 text-[#b93afc]" />
-                    Carrera de interés
-                  </label>
-                  <select
-                    name="carrera"
-                    value={formData.carrera}
-                    onChange={handleChange}
-                    required
-                    className="w-full p-3 bg-[#2039a7]/20 border border-[#b93afc]/30 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-[#b93afc] focus:border-transparent transition-all"
-                  >
-                    {carreras.map((carrera, index) => (
-                      <option 
-                        key={index} 
-                        value={carrera.codigo}
-                        disabled={index === 0}
-                        className="bg-[#1e1b4b] text-white"
-                      >
-                        {carrera.nombre}
-                      </option>
-                    ))}
-                  </select>
+                  
+                  <div>
+                    <label className="flex items-center text-white mb-2 text-sm">
+                      <BookOpen className="w-4 h-4 mr-2 text-[#b93afc]" />
+                      Carrera de interés
+                    </label>
+                    <select
+                      name="carrera"
+                      value={formData.carrera}
+                      onChange={handleChange}
+                      required
+                      className="w-full p-3 bg-[#2039a7]/20 border border-[#b93afc]/30 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-[#b93afc] focus:border-transparent transition-all"
+                    >
+                      {carreras.map((carrera, index) => (
+                        <option 
+                          key={index} 
+                          value={carrera.codigo}
+                          disabled={index === 0}
+                          className="bg-[#1e1b4b] text-white"
+                        >
+                          {carrera.nombre}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
                 
                 {/* Submit button */}

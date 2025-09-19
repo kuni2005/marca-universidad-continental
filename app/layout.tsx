@@ -75,10 +75,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-        <link rel="icon" href="/images/img-favicon-2.png" type="image/png" sizes="any" />
-        <link rel="icon" href="/images/img-favicon-2.png" type="image/png" sizes="32x32" />
-        <link rel="icon" href="/images/img-favicon-2.png" sizes="192x192" />
-        <link rel="apple-touch-icon" href="/images/img-favicon-2.png" />
+        <link rel="icon" href="/images/img-favicon.png" type="image/png" sizes="any" />
+        <link rel="icon" href="/images/img-favicon.png" type="image/png" sizes="32x32" />
+        <link rel="icon" href="/images/img-favicon.png" sizes="192x192" />
+        <link rel="apple-touch-icon" href="/images/img-favicon.png" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
         <meta name="theme-color" content="#b93afc" />
