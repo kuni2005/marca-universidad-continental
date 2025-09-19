@@ -120,7 +120,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#faq" className="text-gray-400 hover:text-blue-400 transition-colors flex items-center gap-2">
+                <a href="#faq-section" className="text-gray-400 hover:text-blue-400 transition-colors flex items-center gap-2">
                   <div className="w-8 h-8 bg-[#0f172a] rounded-lg flex items-center justify-center border border-[#2039a7]/50">
                     <HelpCircle className="w-5 h-5 text-[#4ce4e0]" />
                   </div>

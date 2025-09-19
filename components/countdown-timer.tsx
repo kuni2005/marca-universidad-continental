@@ -128,6 +128,23 @@ export default function CountdownTimer({ targetDate }: CountdownProps) {
               minutos restando
             </div>
           </div>
+          
+          <div className="text-2xl sm:text-4xl font-bold text-white/40 self-center">
+            :
+          </div>
+          
+          {/* Seconds Unit */}
+          <div className="flex flex-col items-center w-[30%] sm:w-auto">
+            <div className="text-xs sm:text-sm px-2 sm:px-4 py-1 rounded-full bg-[#60299b]/20 text-[#60299b] mb-2">
+              Segundos
+            </div>
+            <div className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-neue-plak-bold bg-gradient-to-r from-[#60299b] to-[#b93afc] bg-clip-text text-transparent">
+              {timeLeft.seconds.toString().padStart(2, '0')}
+            </div>
+            <div className="mt-1 text-[10px] sm:text-xs text-gray-400">
+              segundos restando
+            </div>
+          </div>
         </div>
       </div>
     </div>

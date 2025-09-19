@@ -78,7 +78,7 @@ export default function PrizesSection() {
               </a>
               
               <div className="mt-4">
-                <h4 className="text-[#a7e2ff] font-neue-plak-semibold mb-2 text-sm">Importante para el sorteo</h4>
+                <h4 className="text-[#a7e2ff] font-neue-plak-semibold mb-2 text-sm">Términos y condiciones del sorteo</h4>
                 <ul className="space-y-2">
                   <li className="flex gap-1.5 sm:gap-2 text-xs sm:text-sm text-gray-300">
                     <span className="text-[#b93afc] flex-shrink-0">*</span> 

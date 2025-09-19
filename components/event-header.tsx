@@ -51,7 +51,7 @@ const menuItems = [
     { name: 'Programa', href: '#hero-section' },
     { name: 'Ponentes', href: '#ponentes' },
     { name: 'Premios', href: '#premios' },
-    { name: 'FAQ', href: '#faq' },
+    { name: 'FAQ', href: '#faq-section' },
     { name: 'Registro', href: '#registro' },
 ]
 

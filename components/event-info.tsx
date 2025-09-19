@@ -78,19 +78,19 @@ export default function EventInfo() {
                   <ul className="text-white text-sm leading-relaxed mb-4 space-y-2 list-none pl-1">
                     <li className="flex items-start">
                       <span className="inline-block w-2 h-2 bg-blue-500 rounded-full mt-1.5 mr-2 flex-shrink-0"></span>
-                      <span>Influencer empresarial y comunicador con más de 420 mil seguidores en plataformas digitales</span>
+                      <span>Influencer empresarial y comunicador con más de 420 mil seguidores en plataformas digitales.</span>
                     </li>
                     <li className="flex items-start">
                       <span className="inline-block w-2 h-2 bg-blue-500 rounded-full mt-1.5 mr-2 flex-shrink-0"></span>
-                      <span>Miembro del jurado más joven de los premios Effie durante 2024 y 2025</span>
+                      <span>Miembro del jurado más joven de los premios Effie durante 2024 y 2025.</span>
                     </li>
                     <li className="flex items-start">
                       <span className="inline-block w-2 h-2 bg-blue-500 rounded-full mt-1.5 mr-2 flex-shrink-0"></span>
-                      <span>Especialista destacado en marketing digital, growth hacking y estrategias empresariales</span>
+                      <span>Especialista destacado en marketing digital, growth hacking y estrategias empresariales.</span>
                     </li>
                     <li className="flex items-start">
                       <span className="inline-block w-2 h-2 bg-blue-500 rounded-full mt-1.5 mr-2 flex-shrink-0"></span>
-                      <span>Conferencista reconocido a nivel internacional en temas de transformación e innovación</span>
+                      <span>Conferencista reconocido a nivel internacional en temas de transformación e innovación.</span>
                     </li>
                   </ul>
                   
@@ -158,23 +158,23 @@ export default function EventInfo() {
                   <ul className="text-white text-sm leading-relaxed mb-4 space-y-2 list-none pl-1">
                     <li className="flex items-start">
                       <span className="inline-block w-2 h-2 bg-purple-500 rounded-full mt-1.5 mr-2 flex-shrink-0"></span>
-                      <span>Conferencista destacado de TED, inversionista estratégico y autor de múltiples publicaciones</span>
+                      <span>Conferencista destacado de TED, inversionista estratégico y autor de múltiples publicaciones.</span>
                     </li>
                     <li className="flex items-start">
                       <span className="inline-block w-2 h-2 bg-purple-500 rounded-full mt-1.5 mr-2 flex-shrink-0"></span>
-                      <span>Creador y fundador de SmileyGo, empresa tecnológica con operaciones en más de 30 países</span>
+                      <span>Creador y fundador de SmileyGo, empresa tecnológica con operaciones en más de 30 países.</span>
                     </li>
                     <li className="flex items-start">
                       <span className="inline-block w-2 h-2 bg-purple-500 rounded-full mt-1.5 mr-2 flex-shrink-0"></span>
-                      <span>Incluido en la prestigiosa lista Silicon Valley 40 Under 40 durante el año 2024</span>
+                      <span>Incluido en la prestigiosa lista Silicon Valley 40 Under 40 durante el año 2024.</span>
                     </li>
                     <li className="flex items-start">
                       <span className="inline-block w-2 h-2 bg-purple-500 rounded-full mt-1.5 mr-2 flex-shrink-0"></span>
-                      <span>Presentador de más de 300 conferencias para compañías como Microsoft, Meta y Salesforce</span>
+                      <span>Presentador de más de 300 conferencias para compañías como Microsoft, Meta y Salesforce.</span>
                     </li>
                     <li className="flex items-start">
                       <span className="inline-block w-2 h-2 bg-purple-500 rounded-full mt-1.5 mr-2 flex-shrink-0"></span>
-                      <span>Referente mundial en estrategias de innovación empresarial y transformación tecnológica</span>
+                      <span>Referente mundial en estrategias de innovación empresarial y transformación tecnológica.</span>
                     </li>
                   </ul>
                   
@@ -193,6 +193,13 @@ export default function EventInfo() {
                         </svg>
                       </div>
                     </a>
+                    <a href="https://www.pedroespinoza.com/" target="_blank" rel="noopener noreferrer" className="inline-block" onClick={(e) => e.stopPropagation()}>
+                      <div className="w-8 h-8 bg-[#0f172a] rounded-full flex items-center justify-center border border-[#2039a7]/50">
+                        <svg className="w-4 h-4 text-[#4ce4e0]" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm1 16.057v-3.057h2.994c-.059 1.143-.212 2.24-.456 3.279-.823-.12-1.674-.188-2.538-.22zm1.957 2.162c-.499 1.33-1.159 2.497-1.957 3.456v-3.62c.666.028 1.319.081 1.957.164zm-1.957-7.219v-3.015c.868-.034 1.721-.103 2.548-.224.238 1.027.389 2.111.446 3.239h-2.994zm0-5.014v-3.661c.806.969 1.471 2.15 1.971 3.496-.642.084-1.3.137-1.971.165zm2.703-3.267c1.237.496 2.354 1.228 3.29 2.146-.642.234-1.311.442-2.019.607-.344-.992-.775-1.91-1.271-2.753zm-7.241 13.56c-.244-1.039-.398-2.136-.456-3.279h2.994v3.057c-.865.031-1.718.1-2.538.222zm2.538 1.776v3.62c-.798-.959-1.458-2.126-1.957-3.456.638-.083 1.291-.136 1.957-.164zm-2.994-7.055c.057-1.128.207-2.212.446-3.239.827.121 1.68.19 2.548.224v3.015h-2.994zm1.024-5.179c.5-1.346 1.165-2.527 1.97-3.496v3.661c-.671-.028-1.329-.081-1.97-.165zm-2.005-.35c-.708-.165-1.377-.373-2.018-.607.937-.918 2.053-1.65 3.29-2.146-.496.844-.927 1.762-1.272 2.753zm-.549 1.918c-.264 1.151-.434 2.36-.492 3.611h-3.933c.165-1.658.739-3.197 1.617-4.518.88.361 1.816.67 2.808.907zm.009 9.262c-.988.236-1.92.542-2.797.9-.89-1.328-1.471-2.879-1.637-4.551h3.934c.058 1.265.231 2.488.5 3.651zm.553 1.917c.342.976.768 1.881 1.257 2.712-1.223-.49-2.326-1.211-3.256-2.115.636-.229 1.299-.435 1.999-.597zm9.924 0c.7.163 1.362.367 1.999.597-.931.903-2.034 1.625-3.257 2.116.489-.832.915-1.737 1.258-2.713zm.553-1.917c.27-1.163.442-2.386.501-3.651h3.934c-.167 1.672-.748 3.223-1.638 4.551-.877-.358-1.81-.664-2.797-.9zm.501-5.651c-.058-1.251-.229-2.46-.492-3.611.992-.237 1.929-.546 2.809-.907.877 1.321 1.451 2.86 1.616 4.518h-3.933z"/>
+                        </svg>
+                      </div>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -206,7 +213,7 @@ export default function EventInfo() {
                   <div className="absolute -inset-1 bg-gradient-to-r from-purple-500 to-blue-600 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-300"></div>
                   <div className="relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden">
                     <img 
-                      src="/images/img-invitado.png" 
+                      src="/images/img-pedro-espinoza.jpg" 
                       alt="Pedro David Espinoza" 
                       className="w-full h-1/2 object-cover object-center"
                     />

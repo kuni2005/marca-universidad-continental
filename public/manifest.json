@@ -4,7 +4,7 @@
   "description": "Experiencia virtual gratuita para estudiantes que exploran su futuro profesional con la Universidad Continental",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
+  "background_color": "transparent",
   "theme_color": "#b93afc",
   "icons": [
     {
@@ -13,12 +13,12 @@
       "type": "image/x-icon"
     },
     {
-      "src": "/images/img-favicon.png",
+      "src": "/images/img-favicon-2.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/images/img-favicon.png",
+      "src": "/images/img-favicon-2.png",
       "sizes": "512x512",
       "type": "image/png"
     }

@@ -9,18 +9,18 @@ export function useInView(ref: RefObject<HTMLElement | null>, threshold = 0.2): 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // Si el elemento está visible y no se ha animado antes
-        if (entry.isIntersecting && !hasAnimated) {
+        // Si el elemento está visible
+        if (entry.isIntersecting) {
           setIsIntersecting(true);
           setHasAnimated(true);
         }
-        // Si el elemento no está visible y ya se ha animado antes,
-        // no reseteamos hasAnimated para evitar que se anime múltiples veces
-        else if (!entry.isIntersecting && hasAnimated) {
+        // Si el elemento no está visible pero ya se ha animado antes,
+        // mantenemos su visibilidad para que no desaparezca
+        else if (!entry.isIntersecting && !hasAnimated) {
           setIsIntersecting(false);
-          // No reseteamos hasAnimated aquí para que la animación solo ocurra una vez
-          // cuando el elemento entra en la vista por primera vez
         }
+        // Si ya se ha animado, mantenemos isIntersecting en true para que siga siendo visible
+        // cuando vuelvas a la sección
       },
       {
         threshold: [0, threshold], // Observa al inicio y en el umbral
