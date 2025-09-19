@@ -154,13 +154,13 @@ export default function RegistrationForm() {
   ]
 
   return (
-    <section id="registro" className="relative py-24 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900 overflow-hidden">
+    <section id="registro" className="relative py-24 bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b] overflow-hidden">
       {/* Background elements */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#2039a7_1px,transparent_1px),linear-gradient(to_bottom,#2039a7_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-10"></div>
       
       {/* Light beams */}
-      <div className="absolute top-0 -right-40 w-80 h-80 bg-blue-500 rounded-full opacity-20 blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-0 -left-40 w-80 h-80 bg-pink-500 rounded-full opacity-20 blur-3xl animate-pulse"></div>
+      <div className="absolute top-0 -right-40 w-80 h-80 bg-[#4ce4e0]/20 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-0 -left-40 w-80 h-80 bg-[#b93afc]/20 rounded-full blur-3xl animate-pulse"></div>
       
       {/* Content */}
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
@@ -169,25 +169,25 @@ export default function RegistrationForm() {
           <div className="text-white">
             <h2 className="text-brand-display text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight">
               Tu futuro{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-purple-200 to-pink-200">
+              <span className="bg-gradient-to-r from-[#4ce4e0] via-[#b93afc] to-[#a7e2ff] bg-clip-text text-transparent">
                 comienza con un click
               </span>
             </h2>
             
-            <p className="md:text-lg text-md text-blue-100/90 mb-8">
+            <p className="md:text-lg text-md text-white/80 mb-8">
               Regístrate ahora y asegura tu lugar en este evento único que te ayudará a encontrar tu camino profesional.
             </p>
             
             <div className="space-y-4">
               <div className="flex items-center">
-                <div className="bg-white/10 p-2 rounded-lg mr-4">
-                  <Calendar className="w-6 h-6 text-blue-300" />
+                <div className="bg-[#b93afc]/20 p-2 rounded-lg mr-4">
+                  <Calendar className="w-6 h-6 text-[#4ce4e0]" />
                 </div>
                 <span>Jueves 09 de octubre de 2025</span>
               </div>
               <div className="flex items-center">
-                <div className="bg-white/10 p-2 rounded-lg mr-4">
-                  <Clock className="w-6 h-6 text-purple-300" />
+                <div className="bg-[#4ce4e0]/20 p-2 rounded-lg mr-4">
+                  <Clock className="w-6 h-6 text-[#b93afc]" />
                 </div>
                 <span>Evento Online</span>
               </div>
@@ -195,20 +195,20 @@ export default function RegistrationForm() {
           </div>
           
           {/* Right content - Form */}
-          <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 shadow-xl shadow-blue-900/20">
+          <div className="bg-[#1e1b4b]/60 backdrop-blur-xl border border-[#2039a7]/40 rounded-2xl p-8 shadow-xl shadow-[#b93afc]/10">
             {submitted ? (
               <div className="text-center py-12">
-                <div className="mx-auto w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mb-6">
+                <div className="mx-auto w-16 h-16 bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] rounded-full flex items-center justify-center mb-6">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
                 <h3 className="text-brand-heading text-2xl text-white mb-4">¡Registro exitoso!</h3>
-                <p className="text-blue-100 mb-6">
+                <p className="text-white/80 mb-6">
                   Te hemos enviado un correo de confirmación con todos los detalles. ¡Te esperamos en UC LIVE!
                 </p>
                 <Button
-                  className="bg-white/20 hover:bg-white/30 text-white"
+                  className="bg-[#b93afc]/30 hover:bg-[#b93afc]/40 text-white"
                   onClick={() => setSubmitted(false)}
                 >
                   Volver al formulario
@@ -221,8 +221,8 @@ export default function RegistrationForm() {
                 {/* Primera fila: Nombres y Apellido Paterno */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="flex items-center text-blue-100 mb-2 text-sm">
-                      <User className="w-4 h-4 mr-2" />
+                    <label className="flex items-center text-white mb-2 text-sm">
+                      <User className="w-4 h-4 mr-2 text-[#4ce4e0]" />
                       Nombres
                     </label>
                     <input
@@ -231,14 +231,14 @@ export default function RegistrationForm() {
                       value={formData.nombre}
                       onChange={handleChange}
                       required
-                      className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full p-3 bg-[#2039a7]/20 border border-[#4ce4e0]/30 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-[#4ce4e0] focus:border-transparent transition-all"
                       placeholder="Ingresa tus nombres"
                     />
                   </div>
                   
                   <div>
-                    <label className="flex items-center text-blue-100 mb-2 text-sm">
-                      <User className="w-4 h-4 mr-2" />
+                    <label className="flex items-center text-white mb-2 text-sm">
+                      <User className="w-4 h-4 mr-2 text-[#4ce4e0]" />
                       Apellido Paterno
                     </label>
                     <input
@@ -247,7 +247,7 @@ export default function RegistrationForm() {
                       value={formData.apellido_paterno}
                       onChange={handleChange}
                       required
-                      className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full p-3 bg-[#2039a7]/20 border border-[#4ce4e0]/30 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-[#4ce4e0] focus:border-transparent transition-all"
                       placeholder="Apellido paterno"
                     />
                   </div>
@@ -255,8 +255,8 @@ export default function RegistrationForm() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="flex items-center text-blue-100 mb-2 text-sm">
-                      <User className="w-4 h-4 mr-2" />
+                    <label className="flex items-center text-white mb-2 text-sm">
+                      <User className="w-4 h-4 mr-2 text-[#b93afc]" />
                       Apellido Materno
                     </label>
                     <input
@@ -265,14 +265,14 @@ export default function RegistrationForm() {
                       value={formData.apellido_materno}
                       onChange={handleChange}
                       required
-                      className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full p-3 bg-[#2039a7]/20 border border-[#b93afc]/30 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-[#b93afc] focus:border-transparent transition-all"
                       placeholder="Apellido materno"
                     />
                   </div>
                   
                   <div>
-                    <label className="flex items-center text-blue-100 mb-2 text-sm">
-                      <Mail className="w-4 h-4 mr-2" />
+                    <label className="flex items-center text-white mb-2 text-sm">
+                      <Mail className="w-4 h-4 mr-2 text-[#b93afc]" />
                       Correo electrónico
                     </label>
                     <input
@@ -281,7 +281,7 @@ export default function RegistrationForm() {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full p-3 bg-[#2039a7]/20 border border-[#b93afc]/30 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-[#b93afc] focus:border-transparent transition-all"
                       placeholder="nombre@ejemplo.com"
                     />
                   </div>
@@ -290,8 +290,8 @@ export default function RegistrationForm() {
                 {/* Tercera fila: Celular y Ciudad */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="flex items-center text-blue-100 mb-2 text-sm">
-                      <Phone className="w-4 h-4 mr-2" />
+                    <label className="flex items-center text-white mb-2 text-sm">
+                      <Phone className="w-4 h-4 mr-2 text-[#4ce4e0]" />
                       Número de celular
                     </label>
                     <input
@@ -300,14 +300,14 @@ export default function RegistrationForm() {
                       value={formData.celular}
                       onChange={handleChange}
                       required
-                      className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full p-3 bg-[#2039a7]/20 border border-[#4ce4e0]/30 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-[#4ce4e0] focus:border-transparent transition-all"
                       placeholder="987654321"
                     />
                   </div>
                   
                   <div>
-                    <label className="flex items-center text-blue-100 mb-2 text-sm">
-                      <MapPin className="w-4 h-4 mr-2" />
+                    <label className="flex items-center text-white mb-2 text-sm">
+                      <MapPin className="w-4 h-4 mr-2 text-[#4ce4e0]" />
                       Ciudad
                     </label>
                     <select
@@ -315,14 +315,14 @@ export default function RegistrationForm() {
                       value={formData.ciudad}
                       onChange={handleChange}
                       required
-                      className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                      className="w-full p-3 bg-[#2039a7]/20 border border-[#4ce4e0]/30 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-[#4ce4e0] focus:border-transparent transition-all"
                     >
                       {ciudades.map((ciudad, index) => (
                         <option 
                           key={index} 
                           value={ciudad.codigo}
                           disabled={index === 0}
-                          className="bg-gray-800 text-white"
+                          className="bg-[#1e1b4b] text-white"
                         >
                           {ciudad.nombre}
                         </option>
@@ -333,8 +333,8 @@ export default function RegistrationForm() {
                 
                 {/* Carrera - Fila completa */}
                 <div>
-                  <label className="flex items-center text-blue-100 mb-2 text-sm">
-                    <BookOpen className="w-4 h-4 mr-2" />
+                  <label className="flex items-center text-white mb-2 text-sm">
+                    <BookOpen className="w-4 h-4 mr-2 text-[#b93afc]" />
                     Carrera de interés
                   </label>
                   <select
@@ -342,14 +342,14 @@ export default function RegistrationForm() {
                     value={formData.carrera}
                     onChange={handleChange}
                     required
-                    className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-blue-200/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    className="w-full p-3 bg-[#2039a7]/20 border border-[#b93afc]/30 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-[#b93afc] focus:border-transparent transition-all"
                   >
                     {carreras.map((carrera, index) => (
                       <option 
                         key={index} 
                         value={carrera.codigo}
                         disabled={index === 0}
-                        className="bg-gray-800 text-white"
+                        className="bg-[#1e1b4b] text-white"
                       >
                         {carrera.nombre}
                       </option>
@@ -361,7 +361,7 @@ export default function RegistrationForm() {
                 <Button
                   type="submit"
                   disabled={isSubmitting || !privacyPolicyAccepted}
-                  className="w-full py-6 bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 hover:from-blue-700 hover:via-purple-600 hover:to-pink-600 text-white text-lg font-neue-plak-semibold rounded-xl shadow-lg shadow-blue-900/30 relative overflow-hidden group animate-glow"
+                  className="w-full py-6 bg-gradient-to-r from-[#4ce4e0] via-[#b93afc] to-[#a7e2ff] hover:from-[#3ad0cc] hover:via-[#a028ea] hover:to-[#93d4ff] text-white text-lg font-neue-plak-semibold rounded-xl shadow-lg shadow-[#b93afc]/30 relative overflow-hidden group animate-glow"
                 >
                   {isSubmitting ? (
                     <div className="flex items-center justify-center">
@@ -384,7 +384,7 @@ export default function RegistrationForm() {
                 
                 {/* Privacy policy acceptance */}
                 <div className="mt-6">
-                  <div className="flex items-start space-x-3 bg-gradient-to-r from-blue-900/30 via-purple-900/30 to-blue-900/30 p-4 rounded-lg border border-blue-500/30 backdrop-blur-sm transform hover:shadow-md hover:border-blue-400/40 transition-all duration-300">
+                  <div className="flex items-start space-x-3 bg-gradient-to-r from-[#2039a7]/30 via-[#60299b]/30 to-[#2039a7]/30 p-4 rounded-lg border border-[#4ce4e0]/30 backdrop-blur-sm transform hover:shadow-md hover:border-[#4ce4e0]/40 transition-all duration-300">
                     <div className="flex items-center h-5 mt-1">
                       <input
                         id="privacy-policy"
@@ -393,21 +393,21 @@ export default function RegistrationForm() {
                         checked={privacyPolicyAccepted}
                         onChange={(e) => setPrivacyPolicyAccepted(e.target.checked)}
                         required
-                        className="w-5 h-5 bg-white/10 border-white/30 rounded text-blue-500 focus:ring-offset-0 focus:ring-blue-400 focus:ring-2"
+                        className="w-5 h-5 bg-[#2039a7]/20 border-[#4ce4e0]/30 rounded text-[#b93afc] focus:ring-offset-0 focus:ring-[#4ce4e0] focus:ring-2"
                       />
                     </div>
                     <div className="text-sm flex-1">
-                      <label htmlFor="privacy-policy" className="text-blue-100 leading-relaxed inline">
+                      <label htmlFor="privacy-policy" className="text-white/80 leading-relaxed inline">
                         He leído y acepto la{' '}
                         <button
                           type="button"
                           onClick={() => setIsPrivacyPolicyModalOpen(true)}
-                          className="text-blue-400 hover:text-blue-300 underline focus:outline-none font-semibold transition-colors inline"
+                          className="text-[#4ce4e0] hover:text-[#a7e2ff] underline focus:outline-none font-semibold transition-colors inline"
                         >
                           política de privacidad
                         </button>
                         {' '}de la{' '}
-                        <span className="bg-gradient-to-r from-blue-300 to-purple-300 bg-clip-text text-transparent font-semibold inline whitespace-nowrap">
+                        <span className="bg-gradient-to-r from-[#4ce4e0] to-[#b93afc] bg-clip-text text-transparent font-semibold inline whitespace-nowrap">
                           Universidad Continental
                         </span>
                       </label>

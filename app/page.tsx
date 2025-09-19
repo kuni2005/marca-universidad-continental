@@ -28,7 +28,7 @@ export default function Home() {
       <EventInfo />
       <EventServices />
       <PrizesSection />
-      <FeaturedVideo />
+      {/* <FeaturedVideo /> PROXIMO VIDEO */}
       <FaqSection />
       <RegistrationForm />
       <Footer />
