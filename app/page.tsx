@@ -33,7 +33,7 @@ export default function Home() {
       <EventInfo />
       <EventServices />
       <PrizesSection />
-      {/* <FeaturedVideo /> PROXIMO VIDEO */}
+      <FeaturedVideo />
       <FaqSection />
       <RegistrationForm />
       <Footer />

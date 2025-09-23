@@ -37,14 +37,15 @@ export default function FeaturedVideo() {
             </div>
             
             {isPlaying ? (
-              // Actual video embed (YouTube/Vimeo) when playing
-              <iframe 
-                className="absolute inset-0 w-full h-full"
-                src="https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1" 
-                title="UC LIVE Presentation"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowFullScreen
-              ></iframe>
+              // Reproducir video local cuando se hace clic
+              <video
+                className="absolute inset-0 w-full h-full object-cover"
+                src="/videos/uc-live.mp4"
+                autoPlay
+                controls
+                playsInline
+                onEnded={() => setIsPlaying(false)}
+              />
             ) : (
               // Play button overlay
               <button
@@ -61,6 +62,13 @@ export default function FeaturedVideo() {
                     <Play className="w-8 h-8 text-blue-600 dark:text-blue-400 ml-1" />
                   </div>
                 </div>
+                
+                {/* Miniatura del video */}
+                <img 
+                  src="/images/uc-live-2.png" 
+                  alt="Miniatura del video UC LIVE" 
+                  className="absolute inset-0 w-full h-full object-cover z-[-1]"
+                />
               </button>
             )}
             
