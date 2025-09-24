@@ -23,6 +23,8 @@ export default function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyMod
       setAnimateIn(false)
     }
     
+    const prevOverflow = document.body.style.overflow
+
     // Manejar el cierre con la tecla Escape
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
@@ -36,7 +38,8 @@ export default function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyMod
     
     return () => {
       window.removeEventListener('keydown', handleEscape)
-      document.body.style.overflow = 'auto'
+      document.body.style.overflow = prevOverflow
+      // document.body.style.overflow = 'auto'
     }
   }, [isOpen, onClose])
 
