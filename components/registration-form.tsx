@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useInView } from '@/lib/useInView'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
-import { Calendar, Clock, User, Mail, School, BookOpen, ArrowRight, Phone, MapPin, CheckSquare } from 'lucide-react'
+import { Calendar, Clock, User, Mail, BookOpen, ArrowRight, Phone, MapPin } from 'lucide-react'
 import PrivacyPolicyModal from './privacy-policy-modal'
 
 // Add reCAPTCHA typings to the Window interface
@@ -36,7 +36,6 @@ export default function RegistrationForm() {
   const [submitted, setSubmitted] = useState(false)
   const [privacyPolicyAccepted, setPrivacyPolicyAccepted] = useState(false)
   const [isPrivacyPolicyModalOpen, setIsPrivacyPolicyModalOpen] = useState(false)
-  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null)
   const recaptchaRef = useRef<HTMLDivElement>(null)
   const sectionRef = useRef<HTMLElement>(null);
   const isVisible = useInView(sectionRef, 0.3);
@@ -58,29 +57,27 @@ export default function RegistrationForm() {
   }
   
   // 1️⃣ Cargar el script de reCAPTCHA
-useEffect(() => {
-  if (!document.querySelector('#recaptcha-script')) {
-    const script = document.createElement('script');
-    script.id = 'recaptcha-script';
-    script.src = 'https://www.google.com/recaptcha/api.js';
-    script.async = true;
-    script.defer = true;
-    document.body.appendChild(script);
-  }
-}, []);
+  useEffect(() => {
+    if (!document.querySelector('#recaptcha-script')) {
+      const script = document.createElement('script');
+      script.id = 'recaptcha-script';
+      script.src = 'https://www.google.com/recaptcha/api.js';
+      script.async = true;
+      script.defer = true;
+      document.body.appendChild(script);
+    }
+  }, []);
 
   // Function to handle reCAPTCHA success callback
   // This will be called when reCAPTCHA is completed successfully
   useEffect(() => {
     // Add the callback to the window object so reCAPTCHA can access it
     window.onRecaptchaSuccess = (token: string) => {
-      setRecaptchaToken(token);
       console.log('reCAPTCHA verified:', token);
     };
     
     // Clean up
     return () => {
-      // @ts-ignore
       window.onRecaptchaSuccess = undefined;
     };
   }, []);
@@ -89,7 +86,6 @@ useEffect(() => {
     e.preventDefault()
     
     // Check if reCAPTCHA is completed
-    // @ts-ignore
     const recaptchaResponse = window.grecaptcha?.getResponse();
     
     if (!recaptchaResponse) {
@@ -115,7 +111,6 @@ useEffect(() => {
 
       // 🔍 LOG 1: Mostrar datos que se van a enviar
       console.log('📤 DATOS A ENVIAR A LA API:', apiData)
-      // console.log('🔗 USANDO PROXY INTERNO:', '/api/send-lead')
 
       const response = await fetch('/api/send-lead', {
         method: 'POST',
@@ -165,7 +160,6 @@ useEffect(() => {
       if (window.grecaptcha) {
         window.grecaptcha.reset();
       }
-      setRecaptchaToken(null);
     }
   }
   
