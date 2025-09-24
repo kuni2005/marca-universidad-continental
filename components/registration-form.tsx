@@ -7,6 +7,17 @@ import { Button } from '@/components/ui/button'
 import { Calendar, Clock, User, Mail, School, BookOpen, ArrowRight, Phone, MapPin, CheckSquare } from 'lucide-react'
 import PrivacyPolicyModal from './privacy-policy-modal'
 
+// Add reCAPTCHA typings to the Window interface
+declare global {
+  interface Window {
+    onRecaptchaSuccess?: (token: string) => void;
+    grecaptcha?: {
+      getResponse: () => string;
+      reset: () => void;
+    };
+  }
+}
+
 export default function RegistrationForm() {
   const router = useRouter()
   
@@ -25,16 +36,55 @@ export default function RegistrationForm() {
   const [submitted, setSubmitted] = useState(false)
   const [privacyPolicyAccepted, setPrivacyPolicyAccepted] = useState(false)
   const [isPrivacyPolicyModalOpen, setIsPrivacyPolicyModalOpen] = useState(false)
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null)
+  const recaptchaRef = useRef<HTMLDivElement>(null)
   const sectionRef = useRef<HTMLElement>(null);
   const isVisible = useInView(sectionRef, 0.3);
   
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target
-    setFormData(prev => ({ ...prev, [name]: value }))
+    
+    // Validación especial para el campo de celular - solo permitir dígitos y máximo 9
+    if (name === 'celular') {
+      const numericValue = value.replace(/\D/g, ''); // Eliminar cualquier carácter que no sea dígito
+      
+      // Limitar a 9 dígitos
+      const truncatedValue = numericValue.slice(0, 9);
+      
+      setFormData(prev => ({ ...prev, [name]: truncatedValue }));
+    } else {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
   }
+  
+  // Function to handle reCAPTCHA success callback
+  // This will be called when reCAPTCHA is completed successfully
+  useEffect(() => {
+    // Add the callback to the window object so reCAPTCHA can access it
+    window.onRecaptchaSuccess = (token: string) => {
+      setRecaptchaToken(token);
+      console.log('reCAPTCHA verified:', token);
+    };
+    
+    // Clean up
+    return () => {
+      // @ts-ignore
+      window.onRecaptchaSuccess = undefined;
+    };
+  }, []);
   
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    
+    // Check if reCAPTCHA is completed
+    // @ts-ignore
+    const recaptchaResponse = window.grecaptcha?.getResponse();
+    
+    if (!recaptchaResponse) {
+      alert('Por favor, complete el captcha para continuar.');
+      return;
+    }
+    
     setIsSubmitting(true)
     
     try {
@@ -53,7 +103,8 @@ export default function RegistrationForm() {
         ciudad: formData.ciudad,
         campaign: "17545702",
         origen: "TPPLP",
-        externo: "true"
+        externo: "true",
+        recaptchaToken: recaptchaResponse
       }
 
       // 🔍 LOG 1: Mostrar datos que se van a enviar
@@ -103,6 +154,12 @@ export default function RegistrationForm() {
       alert('Error de conexión. Verifica tu internet y la consola para más detalles.')
     } finally {
       setIsSubmitting(false)
+      
+      // Reset reCAPTCHA
+      if (window.grecaptcha) {
+        window.grecaptcha.reset();
+      }
+      setRecaptchaToken(null);
     }
   }
   
@@ -305,6 +362,10 @@ export default function RegistrationForm() {
                       value={formData.celular}
                       onChange={handleChange}
                       required
+                      minLength={9}
+                      maxLength={9}
+                      pattern="[0-9]{9}"
+                      title="El número de celular debe tener exactamente 9 dígitos"
                       className="w-full p-3 bg-[#2039a7]/20 border border-[#4ce4e0]/30 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-[#4ce4e0] focus:border-transparent transition-all"
                       placeholder="987654321"
                     />
@@ -406,6 +467,17 @@ export default function RegistrationForm() {
                   {/* Sheen effect */}
                   <span className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"></span>
                 </Button>
+                
+                {/* Google reCAPTCHA */}
+                <div className="mt-6 mb-6 flex justify-center">
+                  <div 
+                    ref={recaptchaRef}
+                    className="g-recaptcha" 
+                    data-sitekey={process.env.NEXT_PUBLIC_CAPTCHA_PUBLIC_KEY}
+                    data-callback="onRecaptchaSuccess"
+                    data-theme="dark"
+                  ></div>
+                </div>
                 
                 {/* Privacy policy acceptance */}
                 <div className="mt-6">

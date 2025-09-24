@@ -83,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
         <meta name="theme-color" content="#b93afc" />
         <meta name="msapplication-TileColor" content="transparent" />
+        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
       </head>
       <body className={`min-h-screen bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#312e81] text-gray-100 font-neue-plak overflow-x-hidden ${inter.variable} ${poppins.variable}`}>
         <PrivacyPolicyProvider>
