@@ -57,6 +57,18 @@ export default function RegistrationForm() {
     }
   }
   
+  // 1️⃣ Cargar el script de reCAPTCHA
+useEffect(() => {
+  if (!document.querySelector('#recaptcha-script')) {
+    const script = document.createElement('script');
+    script.id = 'recaptcha-script';
+    script.src = 'https://www.google.com/recaptcha/api.js';
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+  }
+}, []);
+
   // Function to handle reCAPTCHA success callback
   // This will be called when reCAPTCHA is completed successfully
   useEffect(() => {
@@ -96,20 +108,14 @@ export default function RegistrationForm() {
         email: formData.email,
         celular: formData.celular,
         dni: formData.dni,
-        fecha: "2000-01-01",
-        modalidad: "DIS",
-        sede: "501",
         carrera: formData.carrera,
         ciudad: formData.ciudad,
-        campaign: "17545702",
-        origen: "TPPLP",
-        externo: "true",
         recaptchaToken: recaptchaResponse
       }
 
       // 🔍 LOG 1: Mostrar datos que se van a enviar
       console.log('📤 DATOS A ENVIAR A LA API:', apiData)
-      console.log('🔗 USANDO PROXY INTERNO:', '/api/send-lead')
+      // console.log('🔗 USANDO PROXY INTERNO:', '/api/send-lead')
 
       const response = await fetch('/api/send-lead', {
         method: 'POST',

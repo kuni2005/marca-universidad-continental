@@ -63,8 +63,6 @@ export async function POST(request: NextRequest) {
     let response: Response | null = null
     let lastError = ''
 
-    // for (let i = 0; i < authFormats.length; i++) {
-    //   const authHeader = authFormats[i]
       try {
         response = await fetch('https://tc.continental.education/put_lead', {
           method: 'POST',
@@ -76,14 +74,9 @@ export async function POST(request: NextRequest) {
           },
           body: bodyData
         })
-        // if (response.status === 200 || response.status === 201) {
-        //   break
-        // }
-        
       } catch (error) {
         lastError = error instanceof Error ? error.message : 'Error desconocido'
       }
-    // }
 
     if (!response) {
       throw new Error(`No se pudo conectar con la API: ${lastError}`)
