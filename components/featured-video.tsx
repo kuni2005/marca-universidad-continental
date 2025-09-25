@@ -7,7 +7,7 @@ export default function FeaturedVideo() {
   const [isPlaying, setIsPlaying] = useState(false)
   
   const handlePlayVideo = () => {
-    setIsPlaying(true)
+    setIsPlaying(true);
   }
 
   return (

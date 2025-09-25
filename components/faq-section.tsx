@@ -31,7 +31,7 @@ export default function FaqSection() {
   
   // Función para alternar la visibilidad de la respuesta
   const toggleFaq = (index: number) => {
-    setActiveIndex(activeIndex === index ? null : index)
+    setActiveIndex(activeIndex === index ? null : index);
   }
 
   return (

@@ -81,6 +81,7 @@ export default function RegistrationForm() {
       window.onRecaptchaSuccess = undefined;
     };
   }, []);
+
   
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
