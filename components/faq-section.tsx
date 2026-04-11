@@ -37,10 +37,10 @@ export default function FaqSection() {
   return (
     <section ref={sectionRef} id="faq-section" className="relative py-16 bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b] overflow-hidden">
       {/* Background decorations */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#2039a7_1px,transparent_1px),linear-gradient(to_bottom,#2039a7_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-10"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#2039a7_1px,transparent_1px),linear-gradient(to_bottom,#2039a7_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-10 pointer-events-none"></div>
       
-      <div className="absolute top-20 -left-40 w-80 h-80 bg-[#4ce4e0]/20 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 -right-40 w-80 h-80 bg-[#b93afc]/20 rounded-full blur-3xl"></div>
+      <div className="absolute top-20 -left-40 w-80 h-80 bg-[#4ce4e0]/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-20 -right-40 w-80 h-80 bg-[#b93afc]/20 rounded-full blur-3xl pointer-events-none"></div>
       
       {/* Content */}
       <div className="container relative z-10 mx-auto px-4 sm:px-6">

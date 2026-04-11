@@ -11,7 +11,7 @@ export default function EventInfo() {
   return (
     <section ref={sectionRef} id="ponentes" className="relative bg-gradient-to-br from-[#0f1729] via-blue-950/20 to-purple-950/20 overflow-hidden pt-16">
       {/* Background decorations */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05),transparent_50%)]"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.05),transparent_50%)] pointer-events-none"></div>
       
       <div className="container relative z-10 mx-auto px-4 sm:px-6 max-w-6xl mb-10">
         <div className="text-center mb-12">

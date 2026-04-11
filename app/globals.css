@@ -68,10 +68,11 @@
 
 /* Prevent overscroll effects */
 html, body {
-  overscroll-behavior: none;
+  overflow-y: auto;
   overflow-x: hidden;
   width: 100%;
   position: relative;
+  touch-action: pan-y;
 }
 
 /* Fixed background */
@@ -83,6 +84,7 @@ body::before {
   right: 0;
   bottom: 0;
   z-index: -1;
+  pointer-events: none;
   background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
 }
 

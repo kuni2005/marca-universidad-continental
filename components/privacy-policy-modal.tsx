@@ -49,7 +49,7 @@ export default function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyMod
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div data-uc-modal className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
       {/* Overlay para cerrar al hacer clic fuera */}
       <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
       

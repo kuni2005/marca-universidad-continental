@@ -47,9 +47,9 @@ export default function CountdownTimer({ targetDate }: CountdownProps) {
     <div className="relative overflow-hidden bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b] py-12 sm:py-16 w-full">
       {/* Background elements - fixed position to prevent movement */}
       <div className="fixed inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.08),transparent_50%)] pointer-events-none z-[-2]"></div>
-      <div className="absolute top-1/2 left-1/4 w-[40%] h-[40%] bg-gradient-to-br from-[#b93afc]/10 to-transparent rounded-full blur-3xl"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-[45%] h-[45%] bg-gradient-to-br from-[#4ce4e0]/10 to-transparent rounded-full blur-3xl"></div>
-      <div className="absolute inset-0 bg-[#0f172a]/40"></div>
+      <div className="absolute top-1/2 left-1/4 w-[40%] h-[40%] bg-gradient-to-br from-[#b93afc]/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-1/4 right-1/4 w-[45%] h-[45%] bg-gradient-to-br from-[#4ce4e0]/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute inset-0 bg-[#0f172a]/40 pointer-events-none"></div>
 
       {/* Animated gradient dots */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">

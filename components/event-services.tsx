@@ -82,9 +82,9 @@ export default function EventServices() {
   return (
     <section ref={sectionRef} id="services-section" className="relative pt-24 pb-16 bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b] overflow-hidden">
       {/* Background elements */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.08),transparent_50%)]"></div>
-      <div className={`absolute top-1/2 left-1/4 w-64 h-64 bg-gradient-to-br from-[#b93afc]/10 to-transparent rounded-full blur-3xl ${isInView ? 'opacity-100' : 'opacity-0'} transition-opacity duration-1000`}></div>
-      <div className={`absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-br from-[#4ce4e0]/10 to-transparent rounded-full blur-3xl ${isInView ? 'opacity-100' : 'opacity-0'} transition-opacity duration-1000 delay-300`}></div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(99,102,241,0.08),transparent_50%)] pointer-events-none"></div>
+      <div className={`absolute top-1/2 left-1/4 w-64 h-64 bg-gradient-to-br from-[#b93afc]/10 to-transparent rounded-full blur-3xl pointer-events-none ${isInView ? 'opacity-100' : 'opacity-0'} transition-opacity duration-1000`}></div>
+      <div className={`absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-br from-[#4ce4e0]/10 to-transparent rounded-full blur-3xl pointer-events-none ${isInView ? 'opacity-100' : 'opacity-0'} transition-opacity duration-1000 delay-300`}></div>
       
       {/* Content */}
       <div className="container relative z-10 mx-auto px-4 sm:px-6">

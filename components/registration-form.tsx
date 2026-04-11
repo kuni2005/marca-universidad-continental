@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useInView } from '@/lib/useInView'
-import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Calendar, Clock, User, Mail, BookOpen, ArrowRight, Phone, MapPin } from 'lucide-react'
 import PrivacyPolicyModal from './privacy-policy-modal'
@@ -19,8 +18,6 @@ declare global {
 }
 
 export default function RegistrationForm() {
-  const router = useRouter()
-  
   const [formData, setFormData] = useState({
     nombre: '',
     apellido_paterno: '',
@@ -82,86 +79,8 @@ export default function RegistrationForm() {
     };
   }, []);
 
-  
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmitDisabled = (e: React.FormEvent) => {
     e.preventDefault()
-    
-    // Check if reCAPTCHA is completed
-    const recaptchaResponse = window.grecaptcha?.getResponse();
-    
-    if (!recaptchaResponse) {
-      alert('Por favor, complete el captcha para continuar.');
-      return;
-    }
-    
-    setIsSubmitting(true)
-    
-    try {
-      // Preparar los datos para la API
-      const apiData = {
-        nombre: formData.nombre,
-        apellido_paterno: formData.apellido_paterno,
-        apellido_materno: formData.apellido_materno,
-        email: formData.email,
-        celular: formData.celular,
-        dni: formData.dni,
-        carrera: formData.carrera,
-        ciudad: formData.ciudad,
-        recaptchaToken: recaptchaResponse
-      }
-
-      // 🔍 LOG 1: Mostrar datos que se van a enviar
-      console.log('📤 DATOS A ENVIAR A LA API:', apiData)
-
-      const response = await fetch('/api/send-lead', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(apiData)
-      })
-
-      // 🔍 LOG 2: Mostrar respuesta del proxy
-      console.log('📥 RESPUESTA DEL PROXY:', {
-        status: response.status,
-        statusText: response.statusText,
-        ok: response.ok
-      })
-
-      // 🔍 LOG 3: Mostrar contenido de la respuesta
-      const responseData = await response.json()
-      console.log('📄 CONTENIDO DE LA RESPUESTA:', responseData)
-
-      if (response.ok && responseData.success) {
-        console.log('✅ ÉXITO: Lead enviado correctamente al CRM')
-        
-        // Guardar datos en localStorage para la página de confirmación
-        localStorage.setItem('registrationData', JSON.stringify({
-          ...formData,
-          timestamp: new Date().toISOString()
-        }))
-        
-        // Redireccionar a la página de confirmación
-        router.push('/registro-exitoso')
-      } else {
-        console.error('❌ ERROR EN LA API:', {
-          status: response.status,
-          statusText: response.statusText,
-          responseContent: responseData
-        })
-        alert(`Error ${response.status}: ${responseData.error || response.statusText}\nVerifica la consola para más detalles.`)
-      }
-    } catch (error) {
-      console.error('🚨 ERROR DE CONEXIÓN:', error)
-      alert('Error de conexión. Verifica tu internet y la consola para más detalles.')
-    } finally {
-      setIsSubmitting(false)
-      
-      // Reset reCAPTCHA
-      if (window.grecaptcha) {
-        window.grecaptcha.reset();
-      }
-    }
   }
   
   // Lista de carreras disponibles con sus códigos
@@ -219,11 +138,11 @@ export default function RegistrationForm() {
   return (
     <section ref={sectionRef} id="registro" className="relative py-24 bg-[#0f172a] bg-gradient-to-b from-[#0f172a] to-[#1e1b4b] overflow-hidden">
       {/* Background elements */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#2039a7_1px,transparent_1px),linear-gradient(to_bottom,#2039a7_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-10"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#2039a7_1px,transparent_1px),linear-gradient(to_bottom,#2039a7_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-10 pointer-events-none"></div>
       
       {/* Light beams */}
-      <div className="absolute top-0 -right-40 w-80 h-80 bg-[#4ce4e0]/20 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-0 -left-40 w-80 h-80 bg-[#b93afc]/20 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute top-0 -right-40 w-80 h-80 bg-[#4ce4e0]/20 rounded-full blur-3xl animate-pulse pointer-events-none"></div>
+      <div className="absolute bottom-0 -left-40 w-80 h-80 bg-[#b93afc]/20 rounded-full blur-3xl animate-pulse pointer-events-none"></div>
       
       {/* Content */}
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
@@ -278,7 +197,7 @@ export default function RegistrationForm() {
                 </Button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmitDisabled} className="space-y-4">
                 <h3 className="text-brand-heading text-2xl text-white mb-6">Inscríbete ahora</h3>
                 
                 {/* Primera fila: Nombres y Apellido Paterno */}
@@ -446,8 +365,7 @@ export default function RegistrationForm() {
                 
                 {/* Submit button */}
                 <Button
-                  type="submit"
-                  disabled={isSubmitting || !privacyPolicyAccepted}
+                  type="button"
                   className="w-full py-6 bg-gradient-to-r from-[#4ce4e0] via-[#b93afc] to-[#a7e2ff] hover:from-[#3ad0cc] hover:via-[#a028ea] hover:to-[#93d4ff] text-white text-lg font-neue-plak-semibold rounded-xl shadow-lg shadow-[#b93afc]/30 relative overflow-hidden group animate-glow"
                 >
                   {isSubmitting ? (

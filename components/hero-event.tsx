@@ -134,14 +134,14 @@ export default function HeroEvent() {
   return (
     <section ref={sectionRef} id="hero-section" className="relative min-h-[80vh] bg-gradient-to-br from-[#0f172a] via-[#1e1b4b] to-[#312e81] overflow-hidden pt-24 pb-32">
       {/* Grid Pattern Background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f2937_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f2937_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20 pointer-events-none"></div>
       
       {/* Animated gradient orbs - only animate when in view */}
-      <div className={`absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-[#b93afc]/30 to-[#2039a7]/30 rounded-full blur-3xl ${isInView ? 'animate-pulse' : ''}`}></div>
-      <div className={`absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-[#4ce4e0]/20 to-[#60299b]/20 rounded-full blur-3xl ${isInView ? 'animate-pulse delay-1000' : ''}`}></div>
+      <div className={`absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-[#b93afc]/30 to-[#2039a7]/30 rounded-full blur-3xl pointer-events-none ${isInView ? 'animate-pulse' : ''}`}></div>
+      <div className={`absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-[#4ce4e0]/20 to-[#60299b]/20 rounded-full blur-3xl pointer-events-none ${isInView ? 'animate-pulse delay-1000' : ''}`}></div>
       
       {/* Floating particles */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(20)].map((_, i) => (
           <div
             key={i}
@@ -204,7 +204,7 @@ export default function HeroEvent() {
           <div className="relative flex items-center justify-center lg:col-span-7">
             <div className={`relative group transform-gpu hover:rotate-1 transition-all duration-500 cursor-pointer w-full max-w-md mx-auto ${isInView ? 'animate-slide-left' : 'opacity-0'}`} style={{animationDelay: isInView ? '0.5s' : '0s'}}>
               {/* Glow effect */}
-              <div className={`absolute -inset-1 bg-gradient-to-r from-[#2039a7] via-[#b93afc] to-[#4ce4e0] rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 ${isInView ? 'animate-pulse' : ''}`}></div>
+              <div className={`absolute -inset-1 bg-gradient-to-r from-[#2039a7] via-[#b93afc] to-[#4ce4e0] rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 pointer-events-none ${isInView ? 'animate-pulse' : ''}`}></div>
               
               {/* 3D effect wrapper */}
               <div className="relative transform-gpu transition-transform duration-700 ease-in-out hover:scale-105">
